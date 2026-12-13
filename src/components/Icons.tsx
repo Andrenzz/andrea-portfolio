@@ -60,9 +60,9 @@ export function DoomBotMascot() {
     <svg width="24" height="20" viewBox="0 0 28 24" fill="none" aria-hidden="true">
       <path
         d="M5 17C5 9.5 9.2 3 14 3C18.8 3 23 9.5 23 17L25 20H3L5 17Z"
-        fill="#10B981"
-        stroke="#080A0D"
-        strokeWidth="1.5"
+        fill="var(--accent)"
+        stroke="var(--accent-ink)"
+        strokeWidth="1.4"
       />
       <rect x="8.5" y="9" width="11" height="8.5" rx="3" fill="#CBD5E1" stroke="#080A0D" strokeWidth="1.4" />
       <circle cx="11.5" cy="12.8" r="1.4" fill="#080A0D" />

@@ -321,7 +321,7 @@ export function HeroPlcScene({ theme }: HeroPlcSceneProps) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const bgColor = themeRef.current === "dark" ? 0x080a0d : 0xe7ecef;
+      const bgColor = themeRef.current === "dark" ? 0x0b0c0f : 0xeaecef;
       scene.background = new THREE.Color(bgColor);
 
       const currentMode = modeRef.current;

@@ -331,7 +331,7 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      scene.background = new THREE.Color(themeRef.current === "dark" ? 0x080a0d : 0xe7ecef);
+      scene.background = new THREE.Color(themeRef.current === "dark" ? 0x0b0c0f : 0xeaecef);
 
       if (!pausedRef.current) {
         cycleTimeRef.current += dt;

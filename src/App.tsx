@@ -14,9 +14,9 @@ import { ArrowUpIcon } from "./components/Icons";
 
 export function App() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "dark";
-    const saved = window.localStorage.getItem("ar-theme");
-    return saved === "light" ? "light" : "dark";
+    if (typeof window === "undefined") return "light";
+    const saved = window.localStorage.getItem("ar-theme-v2");
+    return saved === "dark" ? "dark" : "light";
   });
 
   const { scrollYProgress } = useScroll();
@@ -24,7 +24,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("ar-theme", theme);
+    window.localStorage.setItem("ar-theme-v2", theme);
   }, [theme]);
 
   const toggleTheme = (e: MouseEvent<HTMLButtonElement>) => {

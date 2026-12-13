@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import { CloseIcon, DoomBotMascot, MoonIcon, SunIcon } from "./Icons";
+import {
+  CloseIcon,
+  Cube3DIcon,
+  DoomBotMascot,
+  EmailIcon,
+  FolderOpenIcon,
+  HomeIcon,
+  MoonIcon,
+  PlcCpuIcon,
+  SunIcon,
+  WrenchIcon,
+} from "./Icons";
 
 interface NavbarProps {
   theme: "dark" | "light";
@@ -8,12 +19,12 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { id: "beranda", href: "#beranda", label: "Beranda" },
-  { id: "lab-3d", href: "#lab-3d", label: "Lab 3D" },
-  { id: "proyek", href: "#proyek", label: "Proyek" },
-  { id: "tentang", href: "#tentang", label: "Tentang" },
-  { id: "arsip", href: "#arsip", label: "Arsip" },
-  { id: "kontak", href: "#kontak", label: "Kontak" },
+  { id: "beranda", href: "#beranda", label: "Beranda", icon: <HomeIcon /> },
+  { id: "lab-3d", href: "#lab-3d", label: "Lab 3D", icon: <Cube3DIcon /> },
+  { id: "proyek", href: "#proyek", label: "Proyek", icon: <PlcCpuIcon /> },
+  { id: "tentang", href: "#tentang", label: "Tentang", icon: <WrenchIcon /> },
+  { id: "arsip", href: "#arsip", label: "Arsip", icon: <FolderOpenIcon /> },
+  { id: "kontak", href: "#kontak", label: "Kontak", icon: <EmailIcon /> },
 ];
 
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
@@ -91,12 +102,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     <motion.span
                       layoutId="nav-mascot"
                       className="capsule-mascot"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 28 }}
                       aria-hidden="true"
                     >
                       <DoomBotMascot />
                     </motion.span>
                   )}
+                  <span className="nav-icon-slot">{item.icon}</span>
                   <span>{item.label}</span>
                 </a>
               );
@@ -115,7 +127,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             </button>
 
             <a className="btn btn-primary capsule-cta" href="#kontak">
-              Hubungi
+              <EmailIcon />
+              <span>Hubungi</span>
             </a>
 
             <button
@@ -172,7 +185,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     setMenuOpen(false);
                   }}
                 >
-                  {item.label}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem" }}>
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </span>
                 </a>
               ))}
             </nav>

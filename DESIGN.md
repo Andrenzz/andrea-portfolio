@@ -41,6 +41,10 @@ Core palette: obsidian dark enclosure (`#080A0D`), machined steel panel (`#11151
 - **Editorial Hero + Dr. Doom Body X-Ray Reveal**: Giant outlined kinetic marquee behind Andrea's cutout portrait; hovering or toggling reveals Dr. Doom's emerald armor strictly from the collarbone downward while keeping Andrea's face untouched.
 - **3D Interactive Showcase**: Dedicated 3D PLC & Conveyor Lab (`#lab-3d`), 3D perspective coverflow deck (`#proyek`) switching between real video demos and 3D machine twins, split numbered Education & Experience timeline (`#tentang`), 3D peeking folders & certificate carousel (`#arsip`), and bold editorial closing contact stage (`#kontak`).
 
+## R-37 Explicit Owner Overrides (User-Requested)
+- **Full-Head + Body Dr. Doom Hover**: User requested transforming both face and body into Doctor Doom on portrait hover (not body-only) while removing the two portrait toggle buttons so background kinetic marquee and hover remain active by default (still honoring OS `prefers-reduced-motion: reduce`).
+- **TikTok Interactive Inspiration**: Integrated viral TikTok portfolio interactions suited to industrial automation: interactive physics hanging technician ID lanyard (`PhysicsLanyardCard`), smooth cursor-tracking halo (`FluidCursor`), cursor-lit spotlight cards (`SpotlightCard`), and character-wave kinetic typography (`KineticHoverText`).
+
 ## R-31 Design Decisions (One-Line Reasons)
 - **Color**: Obsidian surfaces and Latverian emerald accent unify industrial control panels with the Dr. Doom armor motif while holding WCAG AA contrast in both themes.
 - **Layout**: Distinct asymmetric compositions per section (3-column hero cutout, full-width 3D lab, 3D coverflow stage, split numbered timeline, 3D peeking folders, bold closing contact) eliminate template repetition.

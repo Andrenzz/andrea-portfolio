@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { CERTIFICATES, PROJECTS, type CertificateItem } from "../data/portfolio";
-import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./Icons";
+import {
+  AwardMedalIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  FolderOpenIcon,
+  PlcCpuIcon,
+  TrophyIcon,
+} from "./Icons";
+import { ScrambleHoverText } from "./KineticHoverText";
 
 type CertFilter = "all" | "workshop" | "lomba";
 
@@ -46,20 +56,30 @@ export function CredentialsSection() {
   return (
     <section id="arsip" className="section-block">
       <div className="container">
-        <div className="section-head is-split">
+        <motion.div
+          className="section-head is-split"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div>
-            <div className="section-kicker">04 // ARSIP PORTOFOLIO, WORKSHOP &amp; PRESTASI</div>
-            <h2 className="section-title">Folder &amp; Sertifikat Resmi</h2>
+            <div className="section-kicker">
+              <ScrambleHoverText text="04 // ARSIP PORTOFOLIO, WORKSHOP & PRESTASI" />
+            </div>
+            <h2 className="section-title hover-title-sweep">Folder &amp; Sertifikat Resmi</h2>
           </div>
           <p className="section-desc">
             Arahkan kursor atau klik folder 3D di bawah untuk membuka kategori proyek PLC, sertifikat workshop 2026, atau penghargaan lomba 2025.
           </p>
-        </div>
+        </motion.div>
 
         <div className="folder-grid">
-          <button
+          <motion.button
             type="button"
             className="folder-card"
+            whileHover={{ y: -6 }}
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
             onClick={() => {
               document.getElementById("proyek")?.scrollIntoView({ behavior: "smooth" });
             }}
@@ -75,14 +95,18 @@ export function CredentialsSection() {
                   <div className="folder-count">{PROJECTS.length}</div>
                   <div className="folder-label">Proyek PLC &amp; HMI</div>
                 </div>
-                <span className="folder-dots">Lihat</span>
+                <span className="folder-dots">
+                  <PlcCpuIcon />
+                </span>
               </div>
             </div>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             className="folder-card"
+            whileHover={{ y: -6 }}
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
             onClick={() => handleSelectFilter("workshop")}
           >
             <div className="folder-back">
@@ -96,14 +120,18 @@ export function CredentialsSection() {
                   <div className="folder-count">{workshopCerts.length}</div>
                   <div className="folder-label">Sertifikat Workshop 2026</div>
                 </div>
-                <span className="folder-dots">Filter</span>
+                <span className="folder-dots">
+                  <AwardMedalIcon />
+                </span>
               </div>
             </div>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             className="folder-card"
+            whileHover={{ y: -6 }}
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
             onClick={() => handleSelectFilter("lomba")}
           >
             <div className="folder-back">
@@ -117,10 +145,12 @@ export function CredentialsSection() {
                   <div className="folder-count">{lombaCerts.length}</div>
                   <div className="folder-label">Penghargaan Lomba 2025</div>
                 </div>
-                <span className="folder-dots">Filter</span>
+                <span className="folder-dots">
+                  <TrophyIcon />
+                </span>
               </div>
             </div>
-          </button>
+          </motion.button>
         </div>
 
         <div
@@ -140,7 +170,8 @@ export function CredentialsSection() {
               className="tab-btn"
               onClick={() => handleSelectFilter("all")}
             >
-              Semua ({CERTIFICATES.length})
+              <FolderOpenIcon />
+              <span>Semua ({CERTIFICATES.length})</span>
             </button>
             <button
               type="button"
@@ -149,7 +180,8 @@ export function CredentialsSection() {
               className="tab-btn"
               onClick={() => handleSelectFilter("workshop")}
             >
-              Workshop 2026 ({workshopCerts.length})
+              <AwardMedalIcon />
+              <span>Workshop 2026 ({workshopCerts.length})</span>
             </button>
             <button
               type="button"
@@ -158,7 +190,8 @@ export function CredentialsSection() {
               className="tab-btn"
               onClick={() => handleSelectFilter("lomba")}
             >
-              Lomba 2025 ({lombaCerts.length})
+              <TrophyIcon />
+              <span>Lomba 2025 ({lombaCerts.length})</span>
             </button>
           </div>
 
@@ -182,80 +215,105 @@ export function CredentialsSection() {
           </div>
         </div>
 
-        <div className="cert-grid" role="tabpanel" aria-label="Daftar sertifikat">
-          {orderedCerts.map((cert) => (
-            <article key={cert.id} className="cert-card">
-              <button
-                type="button"
-                className="cert-preview-btn"
-                onClick={() => setActiveCert(cert)}
-                aria-label={`Perbesar sertifikat ${cert.title}`}
+        <motion.div layout className="cert-grid" role="tabpanel" aria-label="Daftar sertifikat">
+          <AnimatePresence>
+            {orderedCerts.map((cert) => (
+              <motion.article
+                key={cert.id}
+                layout
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -5 }}
+                className="cert-card"
               >
-                <img
-                  src={cert.imageSrc}
-                  alt={`Sertifikat ${cert.title} diterbitkan oleh ${cert.issuer}`}
-                  width={cert.width}
-                  height={cert.height}
-                  loading="lazy"
-                  className="cert-preview-img"
-                />
-              </button>
+                <button
+                  type="button"
+                  className="cert-preview-btn"
+                  onClick={() => setActiveCert(cert)}
+                  aria-label={`Perbesar sertifikat ${cert.title}`}
+                >
+                  <img
+                    src={cert.imageSrc}
+                    alt={`Sertifikat ${cert.title} diterbitkan oleh ${cert.issuer}`}
+                    width={cert.width}
+                    height={cert.height}
+                    loading="lazy"
+                    className="cert-preview-img"
+                  />
+                </button>
 
-              <div className="cert-body">
-                <div className="cert-meta">
-                  {cert.date} / {cert.codeOrRank}
+                <div className="cert-body">
+                  <div className="cert-meta">
+                    {cert.date} / {cert.codeOrRank}
+                  </div>
+                  <h3 className="cert-title">{cert.title}</h3>
+                  <p style={{ fontSize: "0.875rem", fontWeight: 600 }}>{cert.issuer}</p>
+                  <p className="cert-modules">{cert.modules.join(" · ")}</p>
                 </div>
-                <h3 className="cert-title">{cert.title}</h3>
-                <p style={{ fontSize: "0.875rem", fontWeight: 600 }}>{cert.issuer}</p>
-                <p className="cert-modules">{cert.modules.join(" · ")}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
-      {activeCert && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setActiveCert(null);
-          }}
-        >
-          <div className="modal-dialog" role="dialog" aria-modal="true" aria-label={activeCert.title}>
-            <div className="modal-header">
-              <div>
-                <strong>{activeCert.title}</strong>
-                <div className="mono-tag" style={{ color: "var(--text-muted)" }}>
-                  {activeCert.issuer} / {activeCert.date}
+      <AnimatePresence>
+        {activeCert && (
+          <motion.div
+            className="modal-backdrop"
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setActiveCert(null);
+            }}
+          >
+            <motion.div
+              className="modal-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeCert.title}
+              initial={{ opacity: 0, scale: 0.94, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 14 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="modal-header">
+                <div>
+                  <strong>{activeCert.title}</strong>
+                  <div className="mono-tag" style={{ color: "var(--text-muted)" }}>
+                    {activeCert.issuer} / {activeCert.date}
+                  </div>
                 </div>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setActiveCert(null)}
+                  aria-label="Tutup pratinjau sertifikat"
+                >
+                  <CloseIcon />
+                  <span>Tutup</span>
+                </button>
               </div>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setActiveCert(null)}
-                aria-label="Tutup pratinjau sertifikat"
-              >
-                <CloseIcon />
-                <span>Tutup</span>
-              </button>
-            </div>
-            <div className="modal-body">
-              <img
-                src={activeCert.imageSrc}
-                alt={`Tampilan penuh sertifikat ${activeCert.title}`}
-                className="modal-img"
-              />
-              <ul className="bullet-list" style={{ marginTop: "0.25rem" }}>
-                {activeCert.modules.map((mod) => (
-                  <li key={mod}>{mod}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="modal-body">
+                <img
+                  src={activeCert.imageSrc}
+                  alt={`Tampilan penuh sertifikat ${activeCert.title}`}
+                  className="modal-img"
+                />
+                <ul className="bullet-list" style={{ marginTop: "0.25rem" }}>
+                  {activeCert.modules.map((mod) => (
+                    <li key={mod}>{mod}</li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

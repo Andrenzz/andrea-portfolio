@@ -1,5 +1,17 @@
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { PROFILE } from "../data/portfolio";
+import {
+  CheckIcon,
+  CopyIcon,
+  EmailIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  SendIcon,
+  WhatsAppIcon,
+} from "./Icons";
+import { KineticName, MagneticWrap, ScrambleHoverText } from "./KineticHoverText";
+import { SpotlightCard } from "./SpotlightCard";
 
 export function ContactSection() {
   const [senderName, setSenderName] = useState("");
@@ -55,47 +67,68 @@ export function ContactSection() {
   return (
     <section id="kontak" className="section-block is-surface">
       <div className="container contact-editorial-grid">
-        <div>
-          <div className="section-kicker">05 // HUBUNGI SAYA</div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="section-kicker">
+            <ScrambleHoverText text="05 // HUBUNGI SAYA" />
+          </div>
           <h2 className="contact-display">
-            MARI
+            <KineticName text="MARI" />
             <br />
-            BEKERJA
+            <KineticName text="BEKERJA" />
             <br />
-            SAMA.
+            <KineticName text="SAMA." />
           </h2>
           <p className="section-desc" style={{ marginBottom: "1.5rem" }}>
             Terbuka untuk peluang kerja penuh waktu atau magang teknis sebagai PLC Programmer, Automation Technician, dan Maintenance Technician di area Karawang atau sekitarnya.
           </p>
 
-          <a
-            className="btn btn-primary"
-            href={PROFILE.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Chat Langsung via WhatsApp
-          </a>
-        </div>
+          <MagneticWrap>
+            <a
+              className="btn btn-primary"
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon />
+              <span>Chat Langsung via WhatsApp</span>
+            </a>
+          </MagneticWrap>
+        </motion.div>
 
         <div>
           <div className="channel-stack">
-            <div className="channel-card">
-              <div>
-                <div className="channel-num">01 // EMAIL</div>
-                <a className="channel-value" href={`mailto:${PROFILE.email}`}>
-                  {PROFILE.email}
-                </a>
+            <SpotlightCard className="channel-card">
+              <div className="channel-left">
+                <span className="channel-icon-box">
+                  <EmailIcon />
+                </span>
+                <div>
+                  <div className="channel-num">01 // EMAIL</div>
+                  <a className="channel-value" href={`mailto:${PROFILE.email}`}>
+                    {PROFILE.email}
+                  </a>
+                </div>
               </div>
               <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
-                {copiedEmail ? "Email Disalin" : "Salin Email"}
+                {copiedEmail ? <CheckIcon /> : <CopyIcon />}
+                <span>{copiedEmail ? "Email Disalin" : "Salin Email"}</span>
               </button>
-            </div>
+            </SpotlightCard>
 
-            <div className="channel-card">
-              <div>
-                <div className="channel-num">02 // WHATSAPP &amp; TELEPON</div>
-                <div className="channel-value">{PROFILE.phoneDisplay}</div>
+            <SpotlightCard className="channel-card">
+              <div className="channel-left">
+                <span className="channel-icon-box">
+                  <WhatsAppIcon />
+                </span>
+                <div>
+                  <div className="channel-num">02 // WHATSAPP &amp; TELEPON</div>
+                  <div className="channel-value">{PROFILE.phoneDisplay}</div>
+                </div>
               </div>
               <a
                 className="btn btn-secondary"
@@ -103,14 +136,20 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Buka WhatsApp
+                <WhatsAppIcon />
+                <span>Buka WhatsApp</span>
               </a>
-            </div>
+            </SpotlightCard>
 
-            <div className="channel-card">
-              <div>
-                <div className="channel-num">03 // LINKEDIN</div>
-                <div className="channel-value">{PROFILE.linkedinDisplay}</div>
+            <SpotlightCard className="channel-card">
+              <div className="channel-left">
+                <span className="channel-icon-box">
+                  <LinkedInIcon />
+                </span>
+                <div>
+                  <div className="channel-num">03 // LINKEDIN</div>
+                  <div className="channel-value">{PROFILE.linkedinDisplay}</div>
+                </div>
               </div>
               <a
                 className="btn btn-secondary"
@@ -118,14 +157,20 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Buka LinkedIn
+                <LinkedInIcon />
+                <span>Buka LinkedIn</span>
               </a>
-            </div>
+            </SpotlightCard>
 
-            <div className="channel-card">
-              <div>
-                <div className="channel-num">04 // GITHUB PORTOFOLIO</div>
-                <div className="channel-value">{PROFILE.githubDisplay}</div>
+            <SpotlightCard className="channel-card">
+              <div className="channel-left">
+                <span className="channel-icon-box">
+                  <GitHubIcon />
+                </span>
+                <div>
+                  <div className="channel-num">04 // GITHUB PORTOFOLIO</div>
+                  <div className="channel-value">{PROFILE.githubDisplay}</div>
+                </div>
               </div>
               <a
                 className="btn btn-secondary"
@@ -133,9 +178,10 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Lihat Kode Sumber
+                <GitHubIcon />
+                <span>Lihat Kode Sumber</span>
               </a>
-            </div>
+            </SpotlightCard>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmitWhatsApp} noValidate>
@@ -198,12 +244,18 @@ export function ContactSection() {
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-              <button type="submit" className="btn btn-primary">
-                Kirim via WhatsApp
-              </button>
-              <button type="button" className="btn btn-secondary" onClick={handleOpenEmail}>
-                Buka Draft Email
-              </button>
+              <MagneticWrap>
+                <button type="submit" className="btn btn-primary">
+                  <SendIcon />
+                  <span>Kirim via WhatsApp</span>
+                </button>
+              </MagneticWrap>
+              <MagneticWrap>
+                <button type="button" className="btn btn-secondary" onClick={handleOpenEmail}>
+                  <EmailIcon />
+                  <span>Buka Draft Email</span>
+                </button>
+              </MagneticWrap>
             </div>
 
             {submittedChannel && (

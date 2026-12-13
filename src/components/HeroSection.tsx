@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { PROFILE } from "../data/portfolio";
 import {
   AwardMedalIcon,
@@ -28,7 +28,7 @@ const HERO_SOFTWARE_DOCK = [
 ];
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLElement | null>(null);
+  const runwayRef = useRef<HTMLElement | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const targetPos = useRef({ x: 50, y: 42, tiltX: 0, tiltY: 0, active: false });
@@ -36,20 +36,49 @@ export function HeroSection() {
   const isTouchInteractionRef = useRef(false);
   const [isHovering, setIsHovering] = useState(false);
   const [touchActive, setTouchActive] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 960px)").matches : true,
+  );
 
   const prefersReduced = Boolean(useReducedMotion());
+
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 960px)");
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
   const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
+    target: runwayRef,
+    offset: ["start start", "end end"],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
-  const marqueeOpacity = useTransform(scrollYProgress, [0, 1], [0.85, 0.15]);
-  const cueOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
-  const cueY = useTransform(scrollYProgress, [0, 0.45], [0, 14]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 24,
+    mass: 0.35,
+  });
+
+  const welcomeY = useTransform(smoothProgress, [0.02, 0.26, 0.5], [64, -8, -68]);
+  const welcomeOpacity = useTransform(smoothProgress, [0.02, 0.16, 0.34, 0.5], [0, 0.96, 0.96, 0]);
+  const welcomeScale = useTransform(smoothProgress, [0.02, 0.26, 0.5], [0.94, 1, 1.05]);
+
+  const leftX = useTransform(smoothProgress, [0.34, 0.72], [-80, 0]);
+  const leftOpacity = useTransform(smoothProgress, [0.34, 0.66], [0, 1]);
+
+  const rightX = useTransform(smoothProgress, [0.34, 0.72], [80, 0]);
+  const rightOpacity = useTransform(smoothProgress, [0.34, 0.66], [0, 1]);
+
+  const dockY = useTransform(smoothProgress, [0.56, 0.88], [24, 0]);
+  const dockOpacity = useTransform(smoothProgress, [0.56, 0.84], [0, 1]);
+
+  const portraitScale = useTransform(smoothProgress, [0, 0.65], [1.08, 1]);
+  const cueOpacity = useTransform(smoothProgress, [0, 0.14], [1, 0]);
+  const cueY = useTransform(smoothProgress, [0, 0.14], [0, 14]);
 
   const doomActive = isHovering || touchActive;
+  const useDesktopScrollMotion = isDesktop && !prefersReduced;
 
   useEffect(() => {
     let rafId = 0;
@@ -130,32 +159,159 @@ export function HeroSection() {
     setTouchActive((prev) => !prev);
   };
 
+  const handleScrollCue = () => {
+    if (isDesktop) {
+      window.scrollBy({
+        top: Math.round(window.innerHeight * 0.48),
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    } else {
+      document.getElementById("hero-left-block")?.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "center",
+      });
+    }
+  };
+
   const marqueePhrase = "ANDREA TSAQIF RISCH • PLC PROGRAMMER • AUTOMATION & MAINTENANCE • ";
 
-  return (
+  const leftContent = (
     <>
-      <section ref={heroRef} id="beranda" className="hero-opening-stage">
-        <motion.div
-          className="marquee-layer"
-          aria-hidden="true"
-          style={prefersReduced ? undefined : { opacity: marqueeOpacity }}
-        >
+      <motion.p
+        className="hero-greeting"
+        whileHover={{ x: 6, scale: 1.03 }}
+        transition={{ type: "spring", stiffness: 320, damping: 20 }}
+      >
+        Hi, I&apos;m
+      </motion.p>
+      <h1 className="hero-name">
+        <KineticName text={PROFILE.name} />
+      </h1>
+      <p className="hero-role">
+        <ScrambleHoverText text={`${PROFILE.role} / ${PROFILE.location}`} />
+      </p>
+
+      <div className="hero-cta-row">
+        <MagneticWrap>
+          <a className="btn btn-primary" href="#lab-3d">
+            <Cube3DIcon />
+            <span>Jelajahi Lab 3D &amp; Proyek</span>
+          </a>
+        </MagneticWrap>
+      </div>
+    </>
+  );
+
+  const rightContent = (
+    <>
+      <p className="hero-bio">{PROFILE.summary}</p>
+
+      <div className="hero-cta-row" style={{ marginTop: 0 }}>
+        <MagneticWrap>
+          <a
+            className="btn btn-secondary"
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon />
+            <span>Hubungi via WhatsApp</span>
+          </a>
+        </MagneticWrap>
+      </div>
+
+      <div className="hero-facts-mini" aria-label="Ringkasan pencapaian terverifikasi">
+        {PROFILE.facts.map((fact, idx) => (
+          <motion.div
+            key={fact.label}
+            className="fact-card-hover"
+            whileHover={{ y: -4, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+          >
+            <span className="fact-icon-badge" aria-hidden="true">
+              {FACT_ICONS[idx % FACT_ICONS.length]}
+            </span>
+            <div>
+              <div className="fact-value">{fact.value}</div>
+              <div className="fact-label">{fact.label}</div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </>
+  );
+
+  const dockItems = HERO_SOFTWARE_DOCK.map((sw) => (
+    <motion.a
+      key={sw.name}
+      href="#keahlian"
+      className="stack-dock-pill"
+      whileHover={{ y: -4, scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+    >
+      <span className="stack-dock-logo-box">
+        <img src={sw.src} alt={sw.alt} width={34} height={22} className="stack-dock-logo" />
+      </span>
+      <span>{sw.name}</span>
+    </motion.a>
+  ));
+
+  return (
+    <section ref={runwayRef} id="beranda" className="hero-scroll-runway">
+      <div className="hero-sticky-frame">
+        <div className="marquee-layer" aria-hidden="true">
           <div className="marquee-track">
             <span className="marquee-text">{marqueePhrase}</span>
             <span className="marquee-text">{marqueePhrase}</span>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="opening-center-wrap"
-          style={prefersReduced ? undefined : { y: portraitY, scale: portraitScale }}
-        >
+        {useDesktopScrollMotion && (
+          <motion.div
+            className="hero-welcome-behind"
+            aria-hidden="true"
+            style={{ y: welcomeY, opacity: welcomeOpacity, scale: welcomeScale }}
+          >
+            <span>WELCOME TO MY</span>
+            <span>PORTFOLIO</span>
+          </motion.div>
+        )}
+
+        <div className="container hero-editorial-grid">
+          {useDesktopScrollMotion ? (
+            <motion.div
+              id="hero-left-block"
+              className="hero-left"
+              style={{ x: leftX, opacity: leftOpacity }}
+            >
+              {leftContent}
+            </motion.div>
+          ) : isDesktop ? (
+            <div id="hero-left-block" className="hero-left">
+              {leftContent}
+            </div>
+          ) : (
+            <div id="hero-left-block">
+              <ScrollReveal variant="left" className="hero-left">
+                {leftContent}
+              </ScrollReveal>
+            </div>
+          )}
+
           <motion.div
             className="portrait-stage"
-            initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            style={useDesktopScrollMotion ? { scale: portraitScale } : undefined}
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
+            {!isDesktop && !prefersReduced && (
+              <div className="hero-welcome-behind is-mobile" aria-hidden="true">
+                <span>WELCOME TO MY</span>
+                <span>PORTFOLIO</span>
+              </div>
+            )}
+
             <div
               ref={boxRef}
               className="portrait-xray-box"
@@ -193,120 +349,60 @@ export function HeroSection() {
                 aria-hidden="true"
               />
             </div>
+
+            {!prefersReduced && (
+              <motion.button
+                type="button"
+                className="scroll-cue-btn"
+                onClick={handleScrollCue}
+                style={useDesktopScrollMotion ? { opacity: cueOpacity, y: cueY } : undefined}
+                aria-label="Scroll sedikit untuk menampilkan profil"
+              >
+                <span className="scroll-cue-mouse" aria-hidden="true">
+                  <span className="scroll-cue-dot" />
+                </span>
+                <span>Scroll untuk menjelajah</span>
+              </motion.button>
+            )}
           </motion.div>
 
-          <motion.h1
-            className="opening-name"
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <KineticName text={PROFILE.name} />
-          </motion.h1>
-        </motion.div>
-
-        <motion.a
-          href="#profil"
-          className="scroll-cue-btn"
-          style={prefersReduced ? undefined : { opacity: cueOpacity, y: cueY }}
-          aria-label="Gulir ke bawah untuk melihat profil lengkap"
-        >
-          <span className="scroll-cue-mouse" aria-hidden="true">
-            <span className="scroll-cue-dot" />
-          </span>
-          <span>Scroll untuk menjelajah</span>
-        </motion.a>
-      </section>
-
-      <section id="profil" className="section-block intro-reveal-section">
-        <div className="container intro-reveal-grid">
-          <ScrollReveal variant="up">
-            <div className="hero-left">
-              <motion.p
-                className="hero-greeting"
-                whileHover={{ x: 6, scale: 1.03 }}
-                transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              >
-                Hi, I&apos;m
-              </motion.p>
-
-              <ScrollReveal variant="mask" delay={0.05}>
-                <h2 className="intro-role-display">
-                  <ScrambleHoverText text={`${PROFILE.role} / ${PROFILE.location}`} />
-                </h2>
-              </ScrollReveal>
-
-              <p className="hero-bio">{PROFILE.summary}</p>
-
-              <div className="hero-cta-row">
-                <MagneticWrap>
-                  <a className="btn btn-primary" href="#lab-3d">
-                    <Cube3DIcon />
-                    <span>Jelajahi Lab 3D &amp; Proyek</span>
-                  </a>
-                </MagneticWrap>
-                <MagneticWrap>
-                  <a
-                    className="btn btn-secondary"
-                    href={PROFILE.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon />
-                    <span>Hubungi via WhatsApp</span>
-                  </a>
-                </MagneticWrap>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <StaggerGroup
-            className="hero-facts-mini"
-            delay={0.08}
-            ariaLabel="Ringkasan pencapaian terverifikasi"
-          >
-            {PROFILE.facts.map((fact, idx) => (
-              <StaggerItem key={fact.label}>
-                <motion.div
-                  className="fact-card-hover"
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                >
-                  <span className="fact-icon-badge" aria-hidden="true">
-                    {FACT_ICONS[idx % FACT_ICONS.length]}
-                  </span>
-                  <div>
-                    <div className="fact-value">{fact.value}</div>
-                    <div className="fact-label">{fact.label}</div>
-                  </div>
-                </motion.div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          {useDesktopScrollMotion ? (
+            <motion.div className="hero-right" style={{ x: rightX, opacity: rightOpacity }}>
+              {rightContent}
+            </motion.div>
+          ) : isDesktop ? (
+            <div className="hero-right">{rightContent}</div>
+          ) : (
+            <ScrollReveal variant="right" delay={0.06} className="hero-right">
+              {rightContent}
+            </ScrollReveal>
+          )}
         </div>
 
-        <StaggerGroup
-          className="container hero-stack-dock"
-          delay={0.12}
-          ariaLabel="Software otomasi dan kontrol utama"
-        >
-          {HERO_SOFTWARE_DOCK.map((sw) => (
-            <StaggerItem key={sw.name}>
-              <motion.a
-                href="#keahlian"
-                className="stack-dock-pill"
-                whileHover={{ y: -4, scale: 1.03 }}
-                transition={{ type: "spring", stiffness: 320, damping: 22 }}
-              >
-                <span className="stack-dock-logo-box">
-                  <img src={sw.src} alt={sw.alt} width={34} height={22} className="stack-dock-logo" />
-                </span>
-                <span>{sw.name}</span>
-              </motion.a>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </section>
-    </>
+        {useDesktopScrollMotion ? (
+          <motion.div
+            className="container hero-stack-dock"
+            aria-label="Software otomasi dan kontrol utama"
+            style={{ y: dockY, opacity: dockOpacity }}
+          >
+            {dockItems}
+          </motion.div>
+        ) : isDesktop ? (
+          <div className="container hero-stack-dock" aria-label="Software otomasi dan kontrol utama">
+            {dockItems}
+          </div>
+        ) : (
+          <StaggerGroup
+            className="container hero-stack-dock"
+            delay={0.08}
+            ariaLabel="Software otomasi dan kontrol utama"
+          >
+            {HERO_SOFTWARE_DOCK.map((sw, i) => (
+              <StaggerItem key={sw.name}>{dockItems[i]}</StaggerItem>
+            ))}
+          </StaggerGroup>
+        )}
+      </div>
+    </section>
   );
 }

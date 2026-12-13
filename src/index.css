@@ -520,42 +520,63 @@ button:disabled,
   border-color: var(--accent-text);
 }
 
-/* Opening Viewport: Ultra-Clean Portrait Stage + Dr. Doom Hover */
-.hero-opening-stage {
+/* Hero Runway: Short Scroll-Driven Reference Reveal + Dr. Doom Hover */
+.hero-scroll-runway {
   position: relative;
-  min-height: calc(100svh - 72px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-sticky-frame {
+  position: relative;
+  overflow-x: clip;
+  padding: 1.25rem 0 2.5rem;
+}
+
+.hero-welcome-behind {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.1rem;
-  padding: 1rem 1rem 2rem;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 8.6vw, 7.6rem);
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
-.opening-center-wrap {
+.hero-welcome-behind.is-mobile {
+  font-size: clamp(2.15rem, 9.5vw, 3.25rem);
+  opacity: 0.28;
+  inset: auto 0 38% 0;
+}
+
+.hero-editorial-grid {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.85rem;
+  align-items: center;
+}
+
+.hero-right {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
-  will-change: transform;
-}
-
-.opening-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
-  text-align: center;
+  gap: 1rem;
 }
 
 .scroll-cue-btn {
+  margin-top: 0.65rem;
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -563,10 +584,9 @@ button:disabled,
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   backdrop-filter: blur(10px);
   color: var(--text-muted);
-  text-decoration: none;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   transition: color 0.25s var(--ease-fluid), border-color 0.25s var(--ease-fluid);
@@ -604,34 +624,6 @@ button:disabled,
     transform: translateY(7px);
     opacity: 0.35;
   }
-}
-
-.intro-reveal-section {
-  scroll-margin-top: 5.5rem;
-  background: color-mix(in srgb, var(--surface) 40%, var(--bg));
-}
-
-.intro-reveal-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-@media (min-width: 920px) {
-  .intro-reveal-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 2.75rem;
-    align-items: center;
-  }
-}
-
-.intro-role-display {
-  font-family: var(--font-mono);
-  font-size: clamp(0.88rem, 1.4vw, 1.02rem);
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.45;
 }
 
 .marquee-layer {
@@ -676,22 +668,39 @@ button:disabled,
 .hero-left {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.85rem;
 }
 
 .hero-greeting {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 700;
   color: var(--accent-text);
   width: fit-content;
+}
+
+.hero-name {
+  font-size: clamp(2.15rem, 3.8vw, 3.55rem);
+  font-weight: 700;
+  line-height: 0.98;
+}
+
+.hero-role {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.hero-role:hover {
+  color: var(--accent-text);
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.4rem;
+  margin-top: 0.3rem;
 }
 
 .hover-title-sweep {
@@ -706,14 +715,20 @@ button:disabled,
 
 /* Center Cutout Portrait + Full-Head & Full-Body Dr. Doom Hover */
 .portrait-stage {
+  order: -1;
+  min-height: 64svh;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 .portrait-xray-box {
   position: relative;
-  width: min(310px, 76vw);
+  z-index: 2;
+  width: min(300px, 76vw);
   aspect-ratio: 3 / 4;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -723,8 +738,34 @@ button:disabled,
 }
 
 @media (min-width: 960px) {
+  .hero-scroll-runway {
+    height: 158vh;
+  }
+  .hero-sticky-frame {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 5rem 0 1.5rem;
+  }
+  .hero-editorial-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 355px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+  .portrait-stage {
+    order: 0;
+    min-height: auto;
+  }
   .portrait-xray-box {
-    width: min(370px, 44vh);
+    width: min(345px, 39vh);
+  }
+  .hero-stack-dock {
+    margin-top: 0.2rem;
+    padding-top: 1rem;
   }
 }
 
@@ -2322,6 +2363,16 @@ button:disabled,
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero-scroll-runway {
+    height: auto !important;
+  }
+  .hero-sticky-frame {
+    position: relative !important;
+    min-height: auto !important;
+  }
+  .hero-welcome-behind {
+    display: none !important;
   }
   .marquee-track {
     animation: none !important;

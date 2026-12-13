@@ -254,8 +254,18 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
                     className="tab-btn"
                     onClick={() => setViewMode("video")}
                   >
-                    <VideoPlayIcon />
-                    <span>Video Demonstrasi</span>
+                    {viewMode === "video" && (
+                      <motion.span
+                        layoutId="project-view-pill"
+                        className="tab-active-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="tab-fg">
+                      <VideoPlayIcon />
+                      <span>Video Demonstrasi</span>
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -264,8 +274,18 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
                     className="tab-btn"
                     onClick={() => setViewMode("3d")}
                   >
-                    <Cube3DIcon />
-                    <span>Simulasi 3D Interaktif</span>
+                    {viewMode === "3d" && (
+                      <motion.span
+                        layoutId="project-view-pill"
+                        className="tab-active-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="tab-fg">
+                      <Cube3DIcon />
+                      <span>Simulasi 3D Interaktif</span>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -322,10 +342,16 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
                   <h4 style={{ fontSize: "1.05rem", fontWeight: 700 }}>Urutan Kerja Sistem (Sequence)</h4>
                   <ol className="sequence-list">
                     {active.sequenceSteps.map((step, index) => (
-                      <li key={step} className="sequence-item">
+                      <motion.li
+                        key={step}
+                        className="sequence-item"
+                        initial={prefersReduced ? false : { opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.34, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                      >
                         <span className="sequence-num">0{index + 1}</span>
                         <span>{step}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ol>
                 </div>

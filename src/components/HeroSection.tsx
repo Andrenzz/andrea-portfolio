@@ -11,6 +11,7 @@ import {
 } from "./Icons";
 import { KineticName, MagneticWrap, ScrambleHoverText } from "./KineticHoverText";
 import { ScrollReveal, StaggerGroup, StaggerItem } from "./ScrollReveal";
+import { AnimatedCounter } from "./AnimatedCounter";
 
 const FACT_ICONS = [
   <GraduationIcon key="edu" />,
@@ -177,6 +178,10 @@ export function HeroSection() {
 
   const leftContent = (
     <>
+      <span className="status-pill">
+        <span className="status-pulse-dot" aria-hidden="true" />
+        <span>TERSEDIA // KARAWANG</span>
+      </span>
       <motion.p
         className="hero-greeting"
         whileHover={{ x: 6, scale: 1.03 }}
@@ -232,7 +237,9 @@ export function HeroSection() {
               {FACT_ICONS[idx % FACT_ICONS.length]}
             </span>
             <div>
-              <div className="fact-value">{fact.value}</div>
+              <div className="fact-value">
+                <AnimatedCounter value={fact.value} />
+              </div>
               <div className="fact-label">{fact.label}</div>
             </div>
           </motion.div>
@@ -311,6 +318,8 @@ export function HeroSection() {
                 <span>PORTFOLIO</span>
               </div>
             )}
+
+            <div className="portrait-hud-halo" aria-hidden="true" />
 
             <div
               ref={boxRef}

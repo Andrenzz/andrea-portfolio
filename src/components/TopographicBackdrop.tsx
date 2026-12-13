@@ -7,6 +7,9 @@ export function TopographicBackdrop() {
 
   return (
     <div className="topo-backdrop" aria-hidden="true">
+      <div className="blueprint-dot-grid" />
+      <div className="ambient-orb is-one" />
+      <div className="ambient-orb is-two" />
       <motion.svg
         viewBox="0 0 1440 900"
         fill="none"

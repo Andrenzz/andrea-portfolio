@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import {
   CloseIcon,
   Cube3DIcon,
@@ -30,8 +30,14 @@ const NAV_ITEMS = [
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [activeId, setActiveId] = useState<string>("beranda");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 32);
+  });
 
   useEffect(() => {
     const ids = NAV_ITEMS.map((item) => item.id);
@@ -80,7 +86,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       </a>
 
       <header className="floating-header-wrap">
-        <div className="floating-capsule">
+        <div className={`floating-capsule ${scrolled ? "is-scrolled" : ""}`}>
           <a className="capsule-brand" href="#beranda" aria-label="Beranda Andrea Tsaqif Risch">
             <span className="brand-badge" aria-hidden="true">
               AR
@@ -100,6 +106,14 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 >
                   {isActive && (
                     <motion.span
+                      layoutId="nav-active-pill"
+                      className="capsule-active-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {isActive && (
+                    <motion.span
                       layoutId="nav-mascot"
                       className="capsule-mascot"
                       transition={{ type: "spring", stiffness: 420, damping: 28 }}
@@ -108,8 +122,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                       <DoomBotMascot />
                     </motion.span>
                   )}
-                  <span className="nav-icon-slot">{item.icon}</span>
-                  <span>{item.label}</span>
+                  <span className="nav-icon-slot nav-fg">{item.icon}</span>
+                  <span className="nav-fg">{item.label}</span>
                 </a>
               );
             })}
@@ -145,56 +159,69 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </header>
 
-      {menuOpen && (
-        <div
-          className="mobile-drawer-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeMenu();
-          }}
-        >
-          <div
-            id="mobile-nav-drawer"
-            className="mobile-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu navigasi"
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="mobile-drawer-backdrop"
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeMenu();
+            }}
           >
-            <div className="mobile-drawer-head">
-              <span className="mono-tag">NAVIGASI</span>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                className="btn btn-ghost"
-                onClick={closeMenu}
-                aria-label="Tutup menu navigasi"
-              >
-                <CloseIcon />
-                <span>Tutup</span>
-              </button>
-            </div>
-
-            <nav aria-label="Navigasi mobile" style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  className="mobile-nav-link"
-                  href={item.href}
-                  onClick={() => {
-                    setActiveId(item.id);
-                    setMenuOpen(false);
-                  }}
+            <motion.div
+              id="mobile-nav-drawer"
+              className="mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu navigasi"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+            >
+              <div className="mobile-drawer-head">
+                <span className="mono-tag">NAVIGASI</span>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={closeMenu}
+                  aria-label="Tutup menu navigasi"
                 >
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem" }}>
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </span>
-                </a>
-              ))}
-            </nav>
-          </div>
-        </div>
-      )}
+                  <CloseIcon />
+                  <span>Tutup</span>
+                </button>
+              </div>
+
+              <nav aria-label="Navigasi mobile" style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                {NAV_ITEMS.map((item, idx) => (
+                  <motion.a
+                    key={item.id}
+                    className={`mobile-nav-link ${activeId === item.id ? "is-active" : ""}`}
+                    href={item.href}
+                    initial={{ opacity: 0, x: 18 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 + idx * 0.045, duration: 0.28 }}
+                    onClick={() => {
+                      setActiveId(item.id);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.65rem" }}>
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </span>
+                  </motion.a>
+                ))}
+              </nav>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

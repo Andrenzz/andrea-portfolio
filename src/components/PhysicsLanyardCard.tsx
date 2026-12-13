@@ -41,6 +41,10 @@ export function PhysicsLanyardCard() {
       const rotX = Math.max(-18, Math.min(18, -posRef.current.y * 0.16));
 
       if (cardRef.current) {
+        const shineX = (50 + rotY * 2.1).toFixed(1);
+        const shineY = (35 - rotX * 2.1).toFixed(1);
+        cardRef.current.style.setProperty("--shine-x", `${shineX}%`);
+        cardRef.current.style.setProperty("--shine-y", `${shineY}%`);
         cardRef.current.style.transform = `translate3d(${posRef.current.x.toFixed(1)}px, ${posRef.current.y.toFixed(
           1,
         )}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
@@ -117,11 +121,15 @@ export function PhysicsLanyardCard() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
+        <div className="lanyard-holo-sheen" aria-hidden="true" />
         <div className="lanyard-clip" aria-hidden="true" />
 
         <div className="lanyard-head">
-          <span className="mono-tag" style={{ color: "var(--accent-text)", fontWeight: 700 }}>
-            TECH PASS // 2026
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+            <span className="lanyard-chip" aria-hidden="true" />
+            <span className="mono-tag" style={{ color: "var(--accent-text)", fontWeight: 700 }}>
+              TECH PASS // 2026
+            </span>
           </span>
           <span className="mono-tag" style={{ color: "var(--text-muted)" }}>
             KARAWANG

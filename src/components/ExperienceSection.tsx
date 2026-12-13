@@ -157,6 +157,7 @@ export function ExperienceSection() {
               <span>Pengalaman Kerja &amp; PKL</span>
             </h3>
             <div className="numbered-list" role="tablist" aria-label="Daftar pengalaman kerja">
+              <span className="timeline-rail" aria-hidden="true" />
               {EXPERIENCES.map((exp, idx) => {
                 const isActive = exp.id === active.id;
                 return (
@@ -170,6 +171,14 @@ export function ExperienceSection() {
                     whileHover={{ x: 4 }}
                     transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="exp-active-bar"
+                        className="exp-active-indicator"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="num-circle">{idx + 1}</span>
                     <div>
                       <div
@@ -366,18 +375,29 @@ export function ExperienceSection() {
               </h3>
 
               <div className="tablist" role="tablist" aria-label="Filter kategori kompetensi">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={skillCategory === cat}
-                    className="tab-btn"
-                    onClick={() => setSkillCategory(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
+                {CATEGORIES.map((cat) => {
+                  const isCatActive = skillCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={isCatActive}
+                      className="tab-btn"
+                      onClick={() => setSkillCategory(cat)}
+                    >
+                      {isCatActive && (
+                        <motion.span
+                          layoutId="skill-cat-pill"
+                          className="tab-active-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="tab-fg">{cat}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

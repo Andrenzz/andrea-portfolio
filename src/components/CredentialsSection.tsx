@@ -177,8 +177,18 @@ export function CredentialsSection() {
               className="tab-btn"
               onClick={() => handleSelectFilter("all")}
             >
-              <FolderOpenIcon />
-              <span>Semua ({CERTIFICATES.length})</span>
+              {filter === "all" && (
+                <motion.span
+                  layoutId="cert-filter-pill"
+                  className="tab-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="tab-fg">
+                <FolderOpenIcon />
+                <span>Semua ({CERTIFICATES.length})</span>
+              </span>
             </button>
             <button
               type="button"
@@ -187,8 +197,18 @@ export function CredentialsSection() {
               className="tab-btn"
               onClick={() => handleSelectFilter("workshop")}
             >
-              <AwardMedalIcon />
-              <span>Workshop 2026 ({workshopCerts.length})</span>
+              {filter === "workshop" && (
+                <motion.span
+                  layoutId="cert-filter-pill"
+                  className="tab-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="tab-fg">
+                <AwardMedalIcon />
+                <span>Workshop 2026 ({workshopCerts.length})</span>
+              </span>
             </button>
             <button
               type="button"
@@ -197,8 +217,18 @@ export function CredentialsSection() {
               className="tab-btn"
               onClick={() => handleSelectFilter("lomba")}
             >
-              <TrophyIcon />
-              <span>Lomba 2025 ({lombaCerts.length})</span>
+              {filter === "lomba" && (
+                <motion.span
+                  layoutId="cert-filter-pill"
+                  className="tab-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="tab-fg">
+                <TrophyIcon />
+                <span>Lomba 2025 ({lombaCerts.length})</span>
+              </span>
             </button>
           </div>
 

@@ -43,7 +43,7 @@ export function ScrollReveal({
       className={className}
       initial={initial}
       whileInView={visible}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: false, amount: "some", margin: "-36px 0px -36px 0px" }}
       transition={{ duration: 0.66, delay, ease: FLUID_EASE }}
     >
       {children}
@@ -91,7 +91,7 @@ export function StaggerGroup({
       variants={groupVariants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: false, amount: "some", margin: "-32px 0px -32px 0px" }}
     >
       {children}
     </motion.div>

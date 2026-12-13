@@ -77,7 +77,7 @@ export function CredentialsSection() {
             className="folder-card"
             initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: false, amount: 0.15 }}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.54, delay: 0, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => {
@@ -107,7 +107,7 @@ export function CredentialsSection() {
             className="folder-card"
             initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: false, amount: 0.15 }}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.54, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => handleSelectFilter("workshop")}
@@ -135,7 +135,7 @@ export function CredentialsSection() {
             className="folder-card"
             initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: false, amount: 0.15 }}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.54, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => handleSelectFilter("lomba")}
@@ -253,7 +253,8 @@ export function CredentialsSection() {
         </div>
         </ScrollReveal>
 
-        <motion.div layout className="cert-grid" role="tabpanel" aria-label="Daftar sertifikat">
+        <ScrollReveal variant="up" delay={0.06}>
+          <motion.div layout className="cert-grid" role="tabpanel" aria-label="Daftar sertifikat">
           <AnimatePresence>
             {orderedCerts.map((cert) => (
               <motion.article
@@ -294,6 +295,7 @@ export function CredentialsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
+        </ScrollReveal>
       </div>
 
       <AnimatePresence>

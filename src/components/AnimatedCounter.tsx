@@ -7,7 +7,7 @@ interface AnimatedCounterProps {
 
 export function AnimatedCounter({ value }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: false, amount: 0.3 });
   const prefersReduced = useReducedMotion();
 
   const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);

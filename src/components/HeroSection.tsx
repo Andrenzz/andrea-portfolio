@@ -61,22 +61,18 @@ export function HeroSection() {
     mass: 0.35,
   });
 
-  const welcomeY = useTransform(smoothProgress, [0.02, 0.26, 0.5], [64, -8, -68]);
-  const welcomeOpacity = useTransform(smoothProgress, [0.02, 0.16, 0.34, 0.5], [0, 0.96, 0.96, 0]);
-  const welcomeScale = useTransform(smoothProgress, [0.02, 0.26, 0.5], [0.94, 1, 1.05]);
+  const leftX = useTransform(smoothProgress, [0.06, 0.42], [-72, 0]);
+  const leftOpacity = useTransform(smoothProgress, [0.06, 0.36], [0, 1]);
 
-  const leftX = useTransform(smoothProgress, [0.34, 0.72], [-80, 0]);
-  const leftOpacity = useTransform(smoothProgress, [0.34, 0.66], [0, 1]);
+  const rightX = useTransform(smoothProgress, [0.06, 0.42], [72, 0]);
+  const rightOpacity = useTransform(smoothProgress, [0.06, 0.36], [0, 1]);
 
-  const rightX = useTransform(smoothProgress, [0.34, 0.72], [80, 0]);
-  const rightOpacity = useTransform(smoothProgress, [0.34, 0.66], [0, 1]);
+  const dockY = useTransform(smoothProgress, [0.24, 0.58], [22, 0]);
+  const dockOpacity = useTransform(smoothProgress, [0.24, 0.52], [0, 1]);
 
-  const dockY = useTransform(smoothProgress, [0.56, 0.88], [24, 0]);
-  const dockOpacity = useTransform(smoothProgress, [0.56, 0.84], [0, 1]);
-
-  const portraitScale = useTransform(smoothProgress, [0, 0.65], [1.08, 1]);
-  const cueOpacity = useTransform(smoothProgress, [0, 0.14], [1, 0]);
-  const cueY = useTransform(smoothProgress, [0, 0.14], [0, 14]);
+  const portraitScale = useTransform(smoothProgress, [0, 0.48], [1.04, 1]);
+  const cueOpacity = useTransform(smoothProgress, [0, 0.16], [1, 0]);
+  const cueY = useTransform(smoothProgress, [0, 0.16], [0, 14]);
 
   const doomActive = isHovering || touchActive;
   const useDesktopScrollMotion = isDesktop && !prefersReduced;
@@ -273,17 +269,6 @@ export function HeroSection() {
           </div>
         </div>
 
-        {useDesktopScrollMotion && (
-          <motion.div
-            className="hero-welcome-behind"
-            aria-hidden="true"
-            style={{ y: welcomeY, opacity: welcomeOpacity, scale: welcomeScale }}
-          >
-            <span>WELCOME TO MY</span>
-            <span>PORTFOLIO</span>
-          </motion.div>
-        )}
-
         <div className="container hero-editorial-grid">
           {useDesktopScrollMotion ? (
             <motion.div
@@ -312,13 +297,6 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
-            {!isDesktop && !prefersReduced && (
-              <div className="hero-welcome-behind is-mobile" aria-hidden="true">
-                <span>WELCOME TO MY</span>
-                <span>PORTFOLIO</span>
-              </div>
-            )}
-
             <div className="portrait-hud-halo" aria-hidden="true" />
 
             <div
@@ -357,6 +335,10 @@ export function HeroSection() {
                 className={`xray-ring ${doomActive ? "is-visible" : ""}`}
                 aria-hidden="true"
               />
+              <div className="portrait-glass-foot" aria-hidden="true">
+                <span>ANDREA T. RISCH</span>
+                <span>PLC · AUTOMATION</span>
+              </div>
             </div>
 
             {!prefersReduced && (

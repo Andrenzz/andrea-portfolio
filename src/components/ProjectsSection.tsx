@@ -11,6 +11,8 @@ import {
 } from "./Icons";
 import { ProjectTwinScene } from "./three/ProjectTwinScene";
 import { MagneticWrap, ScrambleHoverText } from "./KineticHoverText";
+import { ProjectIllustration } from "./ProjectIllustrations";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface ProjectsSectionProps {
   theme: "dark" | "light";
@@ -58,9 +60,9 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
           </p>
         </motion.div>
 
-        <div className="coverflow-deck">
+        <ScrollReveal variant="up" delay={0.05} className="coverflow-deck">
           <div className="coverflow-track" role="tablist" aria-label="Galeri proyek PLC 3D">
-            {orderedSlots.map(({ project, idx, pos }) => {
+            {orderedSlots.map(({ project, idx, pos }, slotOrder) => {
               const isSelected = idx === activeIndex;
               return (
                 <motion.button
@@ -70,31 +72,25 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
                   aria-selected={isSelected}
                   className={`coverflow-card ${pos}`}
                   onClick={() => selectProject(idx)}
-                  whileHover={{ y: -6 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.44, delay: slotOrder * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -4 }}
                 >
-                  <img
-                    src={project.posterSrc}
-                    alt={`Pratinjau ${project.title}`}
-                    width={960}
-                    height={600}
-                    loading="lazy"
-                    className="coverflow-thumb"
-                  />
+                  <div className="coverflow-illus-frame">
+                    <ProjectIllustration projectId={project.id} />
+                  </div>
                   <div className="coverflow-meta">
                     <span
                       className="mono-tag"
-                      style={{ color: "var(--accent-text)", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+                      style={{ color: "var(--accent-text)", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
                     >
                       <PlcCpuIcon />
                       <span>{project.code}</span>
                     </span>
-                    <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.12rem" }}>
-                      {project.title}
-                    </strong>
-                    <span style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-                      {project.tools.join(" / ")}
-                    </span>
+                    <strong className="coverflow-title">{project.title}</strong>
+                    <span className="coverflow-hw">{project.tools[0]} / {project.tools[2] ?? project.tools[1]}</span>
                   </div>
                 </motion.button>
               );
@@ -128,19 +124,20 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
               </button>
             </MagneticWrap>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            initial={{ opacity: 0, y: 16, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.99 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="project-stage"
-            role="tabpanel"
-            aria-label={active.title}
-          >
+        <ScrollReveal variant="scale" delay={0.08}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 16, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.99 }}
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              className="project-stage"
+              role="tabpanel"
+              aria-label={active.title}
+            >
             <div className="stage-top-bar">
               <div>
                 <div className="mono-tag" style={{ color: "var(--accent-text)", marginBottom: "0.2rem" }}>
@@ -247,6 +244,7 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
             </div>
           </motion.div>
         </AnimatePresence>
+        </ScrollReveal>
       </div>
     </section>
   );

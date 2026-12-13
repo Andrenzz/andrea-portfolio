@@ -23,6 +23,7 @@ import {
 import { PhysicsLanyardCard } from "./PhysicsLanyardCard";
 import { SpotlightCard } from "./SpotlightCard";
 import { ScrambleHoverText } from "./KineticHoverText";
+import { ScrollReveal } from "./ScrollReveal";
 
 interface ActivePhoto {
   src: string;
@@ -108,8 +109,9 @@ export function ExperienceSection() {
         </motion.div>
 
         <div className="edu-exp-split">
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            <PhysicsLanyardCard />
+          <ScrollReveal variant="left">
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+              <PhysicsLanyardCard />
 
             <div>
               <h3 className="heading-with-icon">
@@ -150,7 +152,9 @@ export function ExperienceSection() {
               </SpotlightCard>
             </div>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal variant="right" delay={0.06}>
           <div>
             <h3 className="heading-with-icon">
               <WrenchIcon />
@@ -269,9 +273,11 @@ export function ExperienceSection() {
               </motion.div>
             </AnimatePresence>
           </div>
+          </ScrollReveal>
         </div>
 
         <div id="keahlian" className="skills-layout">
+          <ScrollReveal variant="up">
           <div>
             <h3 className="heading-with-icon" style={{ marginBottom: "0.95rem" }}>
               <PlcCpuIcon />
@@ -341,7 +347,9 @@ export function ExperienceSection() {
               </div>
             </div>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal variant="up" delay={0.08}>
           <div>
             <div
               style={{
@@ -408,6 +416,7 @@ export function ExperienceSection() {
               </motion.div>
             )}
           </div>
+          </ScrollReveal>
         </div>
       </div>
 

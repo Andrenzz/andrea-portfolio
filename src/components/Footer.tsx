@@ -1,9 +1,11 @@
 import { PROFILE } from "../data/portfolio";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
+      <ScrollReveal variant="up">
+        <div className="container footer-inner">
         <div>
           <strong>{PROFILE.name}</strong>
           <div style={{ fontSize: "0.875rem", color: "var(--text-muted)" }}>
@@ -34,6 +36,7 @@ export function Footer() {
           </a>
         </nav>
       </div>
+      </ScrollReveal>
     </footer>
   );
 }

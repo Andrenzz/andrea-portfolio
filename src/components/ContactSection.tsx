@@ -12,6 +12,7 @@ import {
 } from "./Icons";
 import { KineticName, MagneticWrap, ScrambleHoverText } from "./KineticHoverText";
 import { SpotlightCard } from "./SpotlightCard";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function ContactSection() {
   const [senderName, setSenderName] = useState("");
@@ -100,6 +101,7 @@ export function ContactSection() {
           </MagneticWrap>
         </motion.div>
 
+        <ScrollReveal variant="right" delay={0.08}>
         <div>
           <div className="channel-stack">
             <SpotlightCard className="channel-card">
@@ -266,6 +268,7 @@ export function ContactSection() {
             )}
           </form>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

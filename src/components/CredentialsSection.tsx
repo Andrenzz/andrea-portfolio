@@ -11,6 +11,7 @@ import {
   TrophyIcon,
 } from "./Icons";
 import { ScrambleHoverText } from "./KineticHoverText";
+import { ScrollReveal } from "./ScrollReveal";
 
 type CertFilter = "all" | "workshop" | "lomba";
 
@@ -78,8 +79,11 @@ export function CredentialsSection() {
           <motion.button
             type="button"
             className="folder-card"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
             whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 280, damping: 22 }}
+            transition={{ duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => {
               document.getElementById("proyek")?.scrollIntoView({ behavior: "smooth" });
             }}
@@ -105,8 +109,11 @@ export function CredentialsSection() {
           <motion.button
             type="button"
             className="folder-card"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
             whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 280, damping: 22 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => handleSelectFilter("workshop")}
           >
             <div className="folder-back">
@@ -130,8 +137,11 @@ export function CredentialsSection() {
           <motion.button
             type="button"
             className="folder-card"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
             whileHover={{ y: -6 }}
-            transition={{ type: "spring", stiffness: 280, damping: 22 }}
+            transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => handleSelectFilter("lomba")}
           >
             <div className="folder-back">
@@ -153,6 +163,7 @@ export function CredentialsSection() {
           </motion.button>
         </div>
 
+        <ScrollReveal variant="up" delay={0.05}>
         <div
           style={{
             display: "flex",
@@ -214,6 +225,7 @@ export function CredentialsSection() {
             </button>
           </div>
         </div>
+        </ScrollReveal>
 
         <motion.div layout className="cert-grid" role="tabpanel" aria-label="Daftar sertifikat">
           <AnimatePresence>

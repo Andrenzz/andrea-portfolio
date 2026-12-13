@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "../data/portfolio";
 import {
@@ -18,13 +18,24 @@ const FACT_ICONS = [
   <PressMachineIcon key="pkl" />,
 ];
 
+const HERO_SOFTWARE_DOCK = [
+  { name: "TIA Portal Siemens", src: "/assets/icons/siemens.svg", alt: "Logo Siemens" },
+  { name: "CX-Programmer & HMI", src: "/assets/icons/omron.svg", alt: "Logo Omron" },
+  { name: "Schneider M221", src: "/assets/icons/schneider.svg", alt: "Logo Schneider Electric" },
+  { name: "Factory I/O 3D", src: "/assets/icons/factoryio.svg", alt: "Ikon Factory I/O" },
+  { name: "Microsoft Office", src: "/assets/icons/ms-office.svg", alt: "Logo Microsoft Office" },
+];
+
 export function HeroSection() {
   const boxRef = useRef<HTMLDivElement | null>(null);
-  const doomLayerRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
-  const targetPos = useRef({ x: 50, y: 50, tiltX: 0, tiltY: 0, active: false });
-  const currentPos = useRef({ x: 50, y: 50, tiltX: 0, tiltY: 0 });
+  const targetPos = useRef({ x: 50, y: 42, tiltX: 0, tiltY: 0, active: false });
+  const currentPos = useRef({ x: 50, y: 42, tiltX: 0, tiltY: 0 });
+  const isTouchInteractionRef = useRef(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [touchActive, setTouchActive] = useState(false);
+
+  const doomActive = isHovering || touchActive;
 
   useEffect(() => {
     let rafId = 0;
@@ -56,26 +67,50 @@ export function HeroSection() {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+  const updateCoordinates = (clientX: number, clientY: number, withTilt: boolean) => {
     const rect = boxRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
     targetPos.current = {
       x: relX * 100,
       y: relY * 100,
-      tiltX: (0.5 - relY) * 9,
-      tiltY: (relX - 0.5) * 11,
+      tiltX: withTilt ? (0.5 - relY) * 9 : 0,
+      tiltY: withTilt ? (relX - 0.5) * 11 : 0,
       active: true,
     };
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    isTouchInteractionRef.current = e.pointerType === "touch";
+    if (e.pointerType === "touch") {
+      updateCoordinates(e.clientX, e.clientY, false);
+    }
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") {
+      isTouchInteractionRef.current = true;
+      return;
+    }
+    isTouchInteractionRef.current = false;
+    updateCoordinates(e.clientX, e.clientY, true);
     if (!isHovering) setIsHovering(true);
   };
 
-  const handlePointerLeave = () => {
+  const handlePointerLeave = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
     targetPos.current.tiltX = 0;
     targetPos.current.tiltY = 0;
     targetPos.current.active = false;
     setIsHovering(false);
+    setTouchActive(false);
+  };
+
+  const handleBoxClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (!isTouchInteractionRef.current) return;
+    updateCoordinates(e.clientX, e.clientY, false);
+    setTouchActive((prev) => !prev);
   };
 
   const marqueePhrase = "ANDREA TSAQIF RISCH • PLC PROGRAMMER • AUTOMATION & MAINTENANCE • ";
@@ -140,9 +175,11 @@ export function HeroSection() {
           <div
             ref={boxRef}
             className="portrait-xray-box"
+            onPointerDown={handlePointerDown}
             onPointerEnter={handlePointerMove}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
+            onClick={handleBoxClick}
           >
             <img
               src={PROFILE.photo.src}
@@ -154,8 +191,7 @@ export function HeroSection() {
             />
 
             <div
-              ref={doomLayerRef}
-              className={`portrait-doom-layer ${isHovering ? "is-hovered" : ""}`}
+              className={`portrait-doom-layer ${doomActive ? "is-hovered" : ""}`}
               aria-hidden="true"
             >
               <img
@@ -169,7 +205,7 @@ export function HeroSection() {
 
             <div
               ref={ringRef}
-              className={`xray-ring ${isHovering ? "is-visible" : ""}`}
+              className={`xray-ring ${doomActive ? "is-visible" : ""}`}
               aria-hidden="true"
             />
           </div>
@@ -203,6 +239,29 @@ export function HeroSection() {
           </div>
         </motion.div>
       </div>
+
+      <motion.div
+        className="container hero-stack-dock"
+        aria-label="Software otomasi dan kontrol utama"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {HERO_SOFTWARE_DOCK.map((sw) => (
+          <motion.a
+            key={sw.name}
+            href="#keahlian"
+            className="stack-dock-pill"
+            whileHover={{ y: -4, scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+          >
+            <span className="stack-dock-logo-box">
+              <img src={sw.src} alt={sw.alt} width={34} height={22} className="stack-dock-logo" />
+            </span>
+            <span>{sw.name}</span>
+          </motion.a>
+        ))}
+      </motion.div>
     </section>
   );
 }

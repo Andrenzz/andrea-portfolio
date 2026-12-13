@@ -59,8 +59,8 @@ export const PROFILE = {
   githubUrl: "https://github.com/Andrenzz/andrea-portfolio",
   githubDisplay: "github.com/Andrenzz/andrea-portfolio",
   photo: {
-    src: "/assets/andrea-cutout.png",
-    doomFullSrc: "/assets/doom-full-cutout.png",
+    src: "/assets/andrea-crossed-v2.png",
+    doomFullSrc: "/assets/doom-full-v2.png",
     alt: "Foto formal Andrea Tsaqif Risch mengenakan jas hitam dan dasi",
     width: 900,
     height: 1200,

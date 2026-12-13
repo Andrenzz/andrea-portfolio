@@ -1,4 +1,5 @@
 import { HeroPlcScene } from "./three/HeroPlcScene";
+import { ScrambleHoverText } from "./KineticHoverText";
 
 interface PlcLabSectionProps {
   theme: "dark" | "light";
@@ -10,8 +11,10 @@ export function PlcLabSection({ theme }: PlcLabSectionProps) {
       <div className="container">
         <div className="section-head is-split">
           <div>
-            <div className="section-kicker">01 // SIMULASI HARDWARE 3D INTERAKTIF</div>
-            <h2 className="section-title">Lab Virtual PLC Omron &amp; Konveyor</h2>
+            <div className="section-kicker">
+              <ScrambleHoverText text="01 // SIMULASI HARDWARE 3D INTERAKTIF" />
+            </div>
+            <h2 className="section-title hover-title-sweep">Lab Virtual PLC Omron &amp; Konveyor</h2>
           </div>
           <p className="section-desc">
             Kendalikan siklus konveyor, sensor fotoelektrik, dan silinder pneumatik secara langsung melalui panel mode PLC Omron CP1H di bawah ini.

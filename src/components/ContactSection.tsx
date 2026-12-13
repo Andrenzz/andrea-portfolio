@@ -53,75 +53,93 @@ export function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="section-block">
-      <div className="container">
-        <div className="section-head is-split">
-          <div>
-            <div className="section-index">05 // KONTAK LANGSUNG</div>
-            <h2 className="section-title">Terhubung &amp; Diskusi Posisi</h2>
-          </div>
-          <p className="section-desc">
-            Terbuka untuk peluang posisi PLC Programmer, Automation Technician, Maintenance Technician, atau proyek sistem kontrol industri.
+    <section id="kontak" className="section-block is-surface">
+      <div className="container contact-editorial-grid">
+        <div>
+          <div className="section-kicker">05 // HUBUNGI SAYA</div>
+          <h2 className="contact-display">
+            MARI
+            <br />
+            BEKERJA
+            <br />
+            SAMA.
+          </h2>
+          <p className="section-desc" style={{ marginBottom: "1.5rem" }}>
+            Terbuka untuk peluang kerja penuh waktu atau magang teknis sebagai PLC Programmer, Automation Technician, dan Maintenance Technician di area Karawang atau sekitarnya.
           </p>
+
+          <a
+            className="btn btn-primary"
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat Langsung via WhatsApp
+          </a>
         </div>
 
-        <div className="contact-layout">
-          <div>
-            <h3 style={{ fontSize: "1.35rem", fontWeight: 700 }}>Saluran Terverifikasi</h3>
-            <div className="channel-list">
-              <div className="channel-item">
-                <div>
-                  <div className="channel-label">EMAIL</div>
-                  <a className="channel-value" href={`mailto:${PROFILE.email}`}>
-                    {PROFILE.email}
-                  </a>
-                </div>
-                <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
-                  {copiedEmail ? "Email Disalin" : "Salin Email"}
-                </button>
-              </div>
-
-              <div className="channel-item">
-                <div>
-                  <div className="channel-label">WHATSAPP / TELEPON</div>
-                  <div className="channel-value">{PROFILE.phoneDisplay}</div>
-                </div>
-                <a
-                  className="btn btn-secondary"
-                  href={PROFILE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Chat WhatsApp
+        <div>
+          <div className="channel-stack">
+            <div className="channel-card">
+              <div>
+                <div className="channel-num">01 // EMAIL</div>
+                <a className="channel-value" href={`mailto:${PROFILE.email}`}>
+                  {PROFILE.email}
                 </a>
               </div>
+              <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
+                {copiedEmail ? "Email Disalin" : "Salin Email"}
+              </button>
+            </div>
 
-              <div className="channel-item">
-                <div>
-                  <div className="channel-label">LINKEDIN</div>
-                  <div className="channel-value">{PROFILE.linkedinDisplay}</div>
-                </div>
-                <a
-                  className="btn btn-secondary"
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Buka LinkedIn
-                </a>
+            <div className="channel-card">
+              <div>
+                <div className="channel-num">02 // WHATSAPP &amp; TELEPON</div>
+                <div className="channel-value">{PROFILE.phoneDisplay}</div>
               </div>
+              <a
+                className="btn btn-secondary"
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka WhatsApp
+              </a>
+            </div>
 
-              <div className="channel-item">
-                <div>
-                  <div className="channel-label">DOMISILI</div>
-                  <div className="channel-value">{PROFILE.location}</div>
-                </div>
+            <div className="channel-card">
+              <div>
+                <div className="channel-num">03 // LINKEDIN</div>
+                <div className="channel-value">{PROFILE.linkedinDisplay}</div>
               </div>
+              <a
+                className="btn btn-secondary"
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka LinkedIn
+              </a>
+            </div>
+
+            <div className="channel-card">
+              <div>
+                <div className="channel-num">04 // GITHUB PORTOFOLIO</div>
+                <div className="channel-value">{PROFILE.githubDisplay}</div>
+              </div>
+              <a
+                className="btn btn-secondary"
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Lihat Kode Sumber
+              </a>
             </div>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmitWhatsApp} noValidate>
-            <h3 style={{ fontSize: "1.35rem", fontWeight: 700 }}>Kirim Pesan Cepat</h3>
+            <h3 style={{ fontSize: "1.3rem", fontWeight: 700 }}>Kirim Pesan Cepat</h3>
 
             <div className="field-group">
               <label className="field-label" htmlFor="sender-name">

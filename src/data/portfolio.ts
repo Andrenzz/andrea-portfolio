@@ -56,8 +56,11 @@ export const PROFILE = {
   whatsappUrl: "https://wa.me/6282320542501",
   linkedinUrl: "https://www.linkedin.com/in/andrea-tsaqif-risch-928484375",
   linkedinDisplay: "linkedin.com/in/andrea-tsaqif-risch-928484375",
+  githubUrl: "https://github.com/Andrenzz/andrea-portfolio",
+  githubDisplay: "github.com/Andrenzz/andrea-portfolio",
   photo: {
-    src: "/assets/profile.jpg",
+    src: "/assets/andrea-cutout.png",
+    doomBodySrc: "/assets/doom-body-cutout.png",
     alt: "Foto formal Andrea Tsaqif Risch mengenakan jas hitam dan dasi",
     width: 900,
     height: 1200,

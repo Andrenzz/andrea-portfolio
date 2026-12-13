@@ -1,55 +1,49 @@
 # DESIGN.md — Andrea Tsaqif Risch Portfolio
 
 ## Design Read
-Reading this as: personal engineering portfolio for HRD, manufacturing plant managers, and automation engineering leads, in an Industrial Control Panel style, dial ENERGY 3 / RHYTHM 3 / MOTION 3.
+Reading this as: creative 3D industrial automation portfolio for HRD, plant managers, and engineering leads, fusing editorial cutout storytelling, topographic contours, and interactive 3D PLC hardware, dial ENERGY 3 / RHYTHM 3 / MOTION 3.
 
-## Color System (WCAG AA Verified)
-Core palette: dark enclosure charcoal (`#0E1114`), brushed steel panel (`#161B20`), industrial amber (`#F59E0B` dark / `#9A4704` light), and signal green (`#22C55E` dark / `#15803D` light) reserved strictly for active PLC RUN indicators. Neutral grays support typography and borders.
+## Color System (Obsidian Titanium & Latverian Emerald — WCAG AA Verified)
+Core palette: obsidian dark enclosure (`#080A0D`), machined steel panel (`#11151B`), elevated titanium (`#192029`), and Latverian emerald accent (`#10B981` / `#34D399` dark text, `#047857` light) paired with neutral grays.
 
 ### Dark Theme (Default)
-- `--bg: #0E1114`
-- `--surface: #161B20`
-- `--surface-raised: #1E252C`
-- `--text: #F1F5F8` (17.27:1 on `--bg`)
-- `--text-muted: #A3B1BE` (8.65:1 on `--bg`, 7.91:1 on `--surface`, 7.07:1 on `--surface-raised`)
-- `--accent: #F59E0B` (8.82:1 on `--bg`, 8.07:1 on `--surface`)
-- `--accent-ink: #0E1114` (8.82:1 on `--accent`)
-- `--border-control: #738294` (4.41:1 on `--surface`, 3.94:1 on `--surface-raised`, >= 3:1 non-text contrast)
-- `--border-subtle: #28303A`
-- `--status-run: #22C55E` (7.61:1 on `--surface`)
+- `--bg: #080A0D`
+- `--surface: #11151B`
+- `--surface-raised: #192029`
+- `--text: #F3F6F9` (18.27:1 on `--bg`)
+- `--text-muted: #9BA8B7` (8.19:1 on `--bg`, 7.57:1 on `--surface`, 6.78:1 on `--surface-raised`)
+- `--accent: #10B981`
+- `--accent-text: #34D399` (10.31:1 on `--bg`, 9.52:1 on `--surface`)
+- `--accent-ink: #080A0D` (7.81:1 on `--accent`)
+- `--border-control: #6C7A8C` (4.19:1 on `--surface`, 3.75:1 on `--surface-raised`, >= 3:1 non-text)
+- `--border-subtle: #232C37`
 
-### Light Theme (Toggle)
-- `--bg: #F4F5F6`
+### Light Theme (Circular View-Transition Ripple Toggle)
+- `--bg: #F5F7F8`
 - `--surface: #FFFFFF`
-- `--surface-raised: #E8ECEF`
-- `--text: #12161A` (16.65:1 on `--bg`)
-- `--text-muted: #475461` (7.10:1 on `--bg`, 7.75:1 on `--surface`, 6.53:1 on `--surface-raised`)
-- `--accent: #9A4704` (5.87:1 on `--bg`, 6.41:1 on `--surface`)
-- `--accent-ink: #FFFFFF` (6.41:1 on `--accent`)
-- `--border-control: #6B7785` (4.56:1 on `--surface`)
-- `--border-subtle: #D5DCE2`
-- `--status-run: #15803D` (5.02:1 on `--surface`)
+- `--surface-raised: #E7ECEF`
+- `--text: #0F1419` (17.23:1 on `--bg`)
+- `--text-muted: #45525F` (7.44:1 on `--bg`, 8.00:1 on `--surface`, 6.72:1 on `--surface-raised`)
+- `--accent: #047857`
+- `--accent-text: #047857` (5.10:1 on `--bg`, 5.48:1 on `--surface`)
+- `--accent-ink: #FFFFFF` (5.48:1 on `--accent`)
+- `--border-control: #687684` (4.65:1 on `--surface`)
+- `--border-subtle: #D4DCE3`
 
 ## Typography
 - Display & Headings: `Barlow Semi Condensed` (industrial DIN panel lettering)
 - Body Copy: `Barlow` (clean technical legibility)
-- Telemetry & PLC Addresses: `IBM Plex Mono` (restricted to PLC addresses like `CIO/DM/HR`, `4-20 mA`, timestamps, and telemetry counters; never used as oversized display headings)
+- Telemetry & PLC Addresses: `IBM Plex Mono` (restricted to PLC addresses `CIO/DM/HR`, dates, and telemetry values; never used for oversized decorative headings)
 
-## Identity Motif & Layout Rhythm
-- **Motif**: Machined panel corner notches (`clip-path` bevels on key hardware stages) and equipment index tags (`01`, `02`, `03`) matching industrial control cabinets.
-- **RHYTHM 3 (Asymmetric & Varied)**:
-  - Hero: Asymmetric 2-column split (portrait + headline + verified metric bar on left; interactive 3D PLC & conveyor viewport on right).
-  - Projects (`#proyek`): Interactive workbench with narrow selector rail (`01`..`03`) and wide dual-mode stage (`Video Demonstrasi` / `Simulasi 3D Interaktif`).
-  - Experience (`#pengalaman`): Editorial chronological split list paired with active role detail panel and clickable PKL photo proof.
-  - Skills (`#keahlian`): Filterable 2-column technical specification sheet highlighting software stack (`TIA Portal Siemens`, `CX-Programmer`, `CX-Designer`, `NB-Designer`, `Factory I/O`, `Microsoft Office`) and 10 competencies.
-  - Credentials (`#sertifikat`): Education & competition awards split above a filterable 7-certificate gallery with modal inspection.
-  - Contact (`#kontak`): Direct verified channels with clipboard copy on left; validated message composer with WhatsApp/Email actions on right.
+## Identity Motif & Layout Rhythm (RHYTHM 3)
+- **Topographic Contour Background (R-07)**: Subtle organic SVG contour lines across dark and light stages tie the cutout hero and 3D hardware panels into a unified visual field without noisy blueprint grids.
+- **Floating Capsule Navigation & Mascot**: Centered floating capsule bar with scroll-spy and an animated Dr. Doom-hooded PLC Bot SVG perched above the active link, plus a circular View-Transition ripple theme toggle.
+- **Editorial Hero + Dr. Doom Body X-Ray Reveal**: Giant outlined kinetic marquee behind Andrea's cutout portrait; hovering or toggling reveals Dr. Doom's emerald armor strictly from the collarbone downward while keeping Andrea's face untouched.
+- **3D Interactive Showcase**: Dedicated 3D PLC & Conveyor Lab (`#lab-3d`), 3D perspective coverflow deck (`#proyek`) switching between real video demos and 3D machine twins, split numbered Education & Experience timeline (`#tentang`), 3D peeking folders & certificate carousel (`#arsip`), and bold editorial closing contact stage (`#kontak`).
 
 ## R-31 Design Decisions (One-Line Reasons)
-- **Color**: Matte charcoal and steel surfaces mirror physical PLC control enclosures, letting a single industrial amber accent mark active controls and status changes without rainbow gradients.
-- **Layout**: Distinct section compositions prevent template monotony while matching how HRD and automation leads scan projects, shop-floor experience, software stack, and certificates.
-- **Typography**: `Barlow Semi Condensed` echoes engraved DIN panel plates, paired with `Barlow` for smooth prose reading and `IBM Plex Mono` strictly for PLC addresses and telemetry.
-- **Spacing**: Tight control groupings inside hardware panels contrast with generous vertical breathing room between major sections so each stage has a single clear focal point.
-- **Motion**: `MOTION 3` choreography drives scroll-triggered transitions, tactile tab switches, and real-time 3D conveyor/actuator kinematics while respecting `prefers-reduced-motion` and offering a pause control.
-- **3D Visuals**: Procedural Three.js scenes depict actual Omron-style PLC hardware, DIN rail wiring, and the 3 portfolio machines (paint gantry, bottle filler, bottle capper) directly tied to Andrea's work.
-- **Icons**: Custom inline geometric engineering SVGs represent PLC, conveyor, sensor, and document concepts without generic Sparkle/Orb/Lucide-clone bloat.
+- **Color**: Obsidian surfaces and Latverian emerald accent unify industrial control panels with the Dr. Doom armor motif while holding WCAG AA contrast in both themes.
+- **Layout**: Distinct asymmetric compositions per section (3-column hero cutout, full-width 3D lab, 3D coverflow stage, split numbered timeline, 3D peeking folders, bold closing contact) eliminate template repetition.
+- **Typography**: `Barlow Semi Condensed` handles kinetic display scale cleanly, paired with `Barlow` prose and `IBM Plex Mono` strictly for PLC tags and dates.
+- **Motion**: Kinetic marquee, spring-animated capsule mascot, circular theme ripple, 3D perspective coverflow, and Three.js kinematics all include explicit pause controls and respect `prefers-reduced-motion`.
+- **3D & Cutout Visuals**: Procedural Three.js scenes depict Andrea's real PLC hardware and 3 automation machines, while the pixel-aligned Dr. Doom torso overlay satisfies his creative hover request without obscuring identity.

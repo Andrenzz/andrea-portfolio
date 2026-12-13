@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { CERTIFICATES, EDUCATION, type CertificateItem } from "../data/portfolio";
-import { CloseIcon } from "./Icons";
+import { CERTIFICATES, PROJECTS, type CertificateItem } from "../data/portfolio";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./Icons";
 
 type CertFilter = "all" | "workshop" | "lomba";
 
 export function CredentialsSection() {
   const [filter, setFilter] = useState<CertFilter>("all");
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
+  const [focusOffset, setFocusOffset] = useState(0);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const visibleCerts =
     filter === "all" ? CERTIFICATES : CERTIFICATES.filter((c) => c.category === filter);
+
+  const workshopCerts = CERTIFICATES.filter((c) => c.category === "workshop");
+  const lombaCerts = CERTIFICATES.filter((c) => c.category === "lomba");
 
   useEffect(() => {
     if (!activeCert) return;
@@ -24,60 +28,99 @@ export function CredentialsSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeCert]);
 
+  const handleSelectFilter = (next: CertFilter) => {
+    setFilter(next);
+    setFocusOffset(0);
+  };
+
+  const rotateCerts = (dir: -1 | 1) => {
+    if (visibleCerts.length === 0) return;
+    setFocusOffset((prev) => (prev + dir + visibleCerts.length) % visibleCerts.length);
+  };
+
+  const orderedCerts = visibleCerts.map((_, i) => {
+    const idx = (i + focusOffset) % visibleCerts.length;
+    return visibleCerts[idx];
+  });
+
   return (
-    <section id="sertifikat" className="section-block is-alt">
+    <section id="arsip" className="section-block">
       <div className="container">
         <div className="section-head is-split">
           <div>
-            <div className="section-index">04 // PENDIDIKAN, PRESTASI &amp; SERTIFIKASI</div>
-            <h2 className="section-title">Pendidikan &amp; Arsip Sertifikat</h2>
+            <div className="section-kicker">04 // ARSIP PORTOFOLIO, WORKSHOP &amp; PRESTASI</div>
+            <h2 className="section-title">Folder &amp; Sertifikat Resmi</h2>
           </div>
           <p className="section-desc">
-            Rekam pendidikan Teknik Elektronika Industri SMKN 1 Karawang, prestasi lomba PLC dan robotika, serta 4 sertifikat workshop Instrument Control System 2026.
+            Arahkan kursor atau klik folder 3D di bawah untuk membuka kategori proyek PLC, sertifikat workshop 2026, atau penghargaan lomba 2025.
           </p>
         </div>
 
-        <div className="edu-awards-split">
-          <div className="edu-panel">
-            <div className="mono-tag" style={{ color: "var(--accent)", marginBottom: "0.3rem" }}>
-              {EDUCATION.period}
+        <div className="folder-grid">
+          <button
+            type="button"
+            className="folder-card"
+            onClick={() => {
+              document.getElementById("proyek")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
+            <div className="folder-back">
+              <span className="folder-tab" aria-hidden="true" />
+              <div className="folder-peeks" aria-hidden="true">
+                <img src={PROJECTS[1].posterSrc} alt="" className="peek-sheet is-back" />
+                <img src={PROJECTS[0].posterSrc} alt="" className="peek-sheet is-front" />
+              </div>
+              <div className="folder-pocket">
+                <div>
+                  <div className="folder-count">{PROJECTS.length}</div>
+                  <div className="folder-label">Proyek PLC &amp; HMI</div>
+                </div>
+                <span className="folder-dots">Lihat</span>
+              </div>
             </div>
-            <h3 style={{ fontSize: "1.55rem", fontWeight: 700 }}>{EDUCATION.school}</h3>
-            <p style={{ fontWeight: 600, marginTop: "0.25rem" }}>
-              {EDUCATION.major} (Nilai Rata-Rata {EDUCATION.averageGrade})
-            </p>
-            <p style={{ color: "var(--text-muted)", marginTop: "0.75rem" }}>{EDUCATION.activities}</p>
+          </button>
 
-            <h4 style={{ fontSize: "1rem", fontWeight: 700, marginTop: "1.15rem" }}>Beasiswa</h4>
-            <ul className="bullet-list">
-              {EDUCATION.scholarships.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
-            <h4 style={{ fontSize: "1rem", fontWeight: 700, marginTop: "1.15rem" }}>Bidang Minat</h4>
-            <div className="tag-row">
-              {EDUCATION.interests.map((interest) => (
-                <span key={interest} className="tech-token">
-                  {interest}
-                </span>
-              ))}
+          <button
+            type="button"
+            className="folder-card"
+            onClick={() => handleSelectFilter("workshop")}
+          >
+            <div className="folder-back">
+              <span className="folder-tab" aria-hidden="true" />
+              <div className="folder-peeks" aria-hidden="true">
+                <img src={workshopCerts[2].imageSrc} alt="" className="peek-sheet is-back" />
+                <img src={workshopCerts[0].imageSrc} alt="" className="peek-sheet is-front" />
+              </div>
+              <div className="folder-pocket">
+                <div>
+                  <div className="folder-count">{workshopCerts.length}</div>
+                  <div className="folder-label">Sertifikat Workshop 2026</div>
+                </div>
+                <span className="folder-dots">Filter</span>
+              </div>
             </div>
-          </div>
+          </button>
 
-          <div className="awards-panel">
-            <div className="mono-tag" style={{ color: "var(--accent)", marginBottom: "0.3rem" }}>
-              KOMPETISI &amp; PENGHARGAAN
+          <button
+            type="button"
+            className="folder-card"
+            onClick={() => handleSelectFilter("lomba")}
+          >
+            <div className="folder-back">
+              <span className="folder-tab" aria-hidden="true" />
+              <div className="folder-peeks" aria-hidden="true">
+                <img src={lombaCerts[1].imageSrc} alt="" className="peek-sheet is-back" />
+                <img src={lombaCerts[0].imageSrc} alt="" className="peek-sheet is-front" />
+              </div>
+              <div className="folder-pocket">
+                <div>
+                  <div className="folder-count">{lombaCerts.length}</div>
+                  <div className="folder-label">Penghargaan Lomba 2025</div>
+                </div>
+                <span className="folder-dots">Filter</span>
+              </div>
             </div>
-            <h3 style={{ fontSize: "1.55rem", fontWeight: 700 }}>Prestasi Teknis 2025</h3>
-            <ul className="bullet-list" style={{ marginTop: "1rem" }}>
-              {EDUCATION.awards.map((award) => (
-                <li key={award}>
-                  <strong>{award}</strong>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </button>
         </div>
 
         <div
@@ -89,17 +132,13 @@ export function CredentialsSection() {
             gap: "0.85rem",
           }}
         >
-          <h3 style={{ fontSize: "1.45rem", fontWeight: 700 }}>
-            Dokumen Sertifikat ({visibleCerts.length})
-          </h3>
-
           <div className="tablist" role="tablist" aria-label="Filter arsip sertifikat">
             <button
               type="button"
               role="tab"
               aria-selected={filter === "all"}
               className="tab-btn"
-              onClick={() => setFilter("all")}
+              onClick={() => handleSelectFilter("all")}
             >
               Semua ({CERTIFICATES.length})
             </button>
@@ -108,24 +147,43 @@ export function CredentialsSection() {
               role="tab"
               aria-selected={filter === "workshop"}
               className="tab-btn"
-              onClick={() => setFilter("workshop")}
+              onClick={() => handleSelectFilter("workshop")}
             >
-              Workshop 2026 (4)
+              Workshop 2026 ({workshopCerts.length})
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={filter === "lomba"}
               className="tab-btn"
-              onClick={() => setFilter("lomba")}
+              onClick={() => handleSelectFilter("lomba")}
             >
-              Lomba 2025 (3)
+              Lomba 2025 ({lombaCerts.length})
+            </button>
+          </div>
+
+          <div style={{ display: "flex", gap: "0.5rem" }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => rotateCerts(-1)}
+              aria-label="Geser daftar sertifikat ke kiri"
+            >
+              <ChevronLeftIcon />
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => rotateCerts(1)}
+              aria-label="Geser daftar sertifikat ke kanan"
+            >
+              <ChevronRightIcon />
             </button>
           </div>
         </div>
 
         <div className="cert-grid" role="tabpanel" aria-label="Daftar sertifikat">
-          {visibleCerts.map((cert) => (
+          {orderedCerts.map((cert) => (
             <article key={cert.id} className="cert-card">
               <button
                 type="button"
@@ -147,7 +205,7 @@ export function CredentialsSection() {
                 <div className="cert-meta">
                   {cert.date} / {cert.codeOrRank}
                 </div>
-                <h4 className="cert-title">{cert.title}</h4>
+                <h3 className="cert-title">{cert.title}</h3>
                 <p style={{ fontSize: "0.875rem", fontWeight: 600 }}>{cert.issuer}</p>
                 <p className="cert-modules">{cert.modules.join(" · ")}</p>
               </div>

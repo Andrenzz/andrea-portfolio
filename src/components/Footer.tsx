@@ -12,17 +12,17 @@ export function Footer() {
         </div>
 
         <nav className="footer-links" aria-label="Navigasi footer">
+          <a className="footer-link" href="#lab-3d">
+            Lab 3D
+          </a>
           <a className="footer-link" href="#proyek">
             Proyek PLC
           </a>
-          <a className="footer-link" href="#pengalaman">
-            Pengalaman
+          <a className="footer-link" href="#tentang">
+            Tentang
           </a>
-          <a className="footer-link" href="#keahlian">
-            Keahlian
-          </a>
-          <a className="footer-link" href="#sertifikat">
-            Sertifikat
+          <a className="footer-link" href="#arsip">
+            Arsip
           </a>
           <a
             className="footer-link"

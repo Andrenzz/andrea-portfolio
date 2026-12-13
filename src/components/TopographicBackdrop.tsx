@@ -1,7 +1,18 @@
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+
 export function TopographicBackdrop() {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+
   return (
     <div className="topo-backdrop" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <motion.svg
+        viewBox="0 0 1440 900"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        style={prefersReduced ? undefined : { y: parallaxY }}
+      >
         <path
           d="M-120 180C120 110 290 250 510 190C740 128 890 40 1160 120C1340 174 1480 95 1580 140"
           stroke="var(--contour-stroke)"
@@ -45,7 +56,7 @@ export function TopographicBackdrop() {
           stroke="var(--contour-stroke)"
           strokeWidth="1.2"
         />
-      </svg>
+      </motion.svg>
     </div>
   );
 }

@@ -84,23 +84,19 @@ export function ProjectsSection({ theme }: ProjectsSectionProps) {
   return (
     <section id="proyek" className="section-block">
       <div className="container">
-        <motion.div
-          className="section-head is-split"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <ScrollReveal variant="up" className="section-head is-split">
           <div>
             <div className="section-kicker">
               <ScrambleHoverText text="02 // GALERI 3D COVERFLOW & DIGITAL TWIN" />
             </div>
-            <h2 className="section-title hover-title-sweep">Proyek Sistem Otomasi PLC</h2>
+            <ScrollReveal variant="mask" delay={0.06}>
+              <h2 className="section-title hover-title-sweep">Proyek Sistem Otomasi PLC</h2>
+            </ScrollReveal>
           </div>
           <p className="section-desc">
             Klik atau geser kartu proyek pada dek 3D di bawah untuk melihat animasi perpindahan serta video dan simulasi 3D mesinnya.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         <ScrollReveal variant="up" delay={0.05} className="coverflow-deck">
           <div className="coverflow-stage-3d" role="tablist" aria-label="Galeri proyek PLC 3D">

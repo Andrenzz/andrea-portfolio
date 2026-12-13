@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { PROFILE } from "../data/portfolio";
 import {
   AwardMedalIcon,
@@ -10,6 +10,7 @@ import {
   WhatsAppIcon,
 } from "./Icons";
 import { KineticName, MagneticWrap, ScrambleHoverText } from "./KineticHoverText";
+import { ScrollReveal, StaggerGroup, StaggerItem } from "./ScrollReveal";
 
 const FACT_ICONS = [
   <GraduationIcon key="edu" />,
@@ -27,6 +28,7 @@ const HERO_SOFTWARE_DOCK = [
 ];
 
 export function HeroSection() {
+  const heroRef = useRef<HTMLElement | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const targetPos = useRef({ x: 50, y: 42, tiltX: 0, tiltY: 0, active: false });
@@ -34,6 +36,18 @@ export function HeroSection() {
   const isTouchInteractionRef = useRef(false);
   const [isHovering, setIsHovering] = useState(false);
   const [touchActive, setTouchActive] = useState(false);
+
+  const prefersReduced = Boolean(useReducedMotion());
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
+  const marqueeOpacity = useTransform(scrollYProgress, [0, 1], [0.85, 0.15]);
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
+  const cueY = useTransform(scrollYProgress, [0, 0.45], [0, 14]);
 
   const doomActive = isHovering || touchActive;
 
@@ -119,152 +133,180 @@ export function HeroSection() {
   const marqueePhrase = "ANDREA TSAQIF RISCH • PLC PROGRAMMER • AUTOMATION & MAINTENANCE • ";
 
   return (
-    <section id="beranda" className="hero-stage">
-      <div className="marquee-layer" aria-hidden="true">
-        <div className="marquee-track">
-          <span className="marquee-text">{marqueePhrase}</span>
-          <span className="marquee-text">{marqueePhrase}</span>
-        </div>
-      </div>
-
-      <div className="container hero-editorial-grid">
+    <>
+      <section ref={heroRef} id="beranda" className="hero-opening-stage">
         <motion.div
-          className="hero-left"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="marquee-layer"
+          aria-hidden="true"
+          style={prefersReduced ? undefined : { opacity: marqueeOpacity }}
         >
-          <motion.p
-            className="hero-greeting"
-            whileHover={{ x: 6, scale: 1.03 }}
-            transition={{ type: "spring", stiffness: 320, damping: 20 }}
-          >
-            Hi, I&apos;m
-          </motion.p>
-          <h1 className="hero-name">
-            <KineticName text={PROFILE.name} />
-          </h1>
-          <p className="hero-role">
-            <ScrambleHoverText text={`${PROFILE.role} / ${PROFILE.location}`} />
-          </p>
-
-          <div className="hero-cta-row">
-            <MagneticWrap>
-              <a className="btn btn-primary" href="#lab-3d">
-                <Cube3DIcon />
-                <span>Jelajahi Lab 3D &amp; Proyek</span>
-              </a>
-            </MagneticWrap>
-            <MagneticWrap>
-              <a
-                className="btn btn-secondary"
-                href={PROFILE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon />
-                <span>Hubungi via WhatsApp</span>
-              </a>
-            </MagneticWrap>
+          <div className="marquee-track">
+            <span className="marquee-text">{marqueePhrase}</span>
+            <span className="marquee-text">{marqueePhrase}</span>
           </div>
         </motion.div>
 
         <motion.div
-          className="portrait-stage"
-          initial={{ opacity: 0, y: 24, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="opening-center-wrap"
+          style={prefersReduced ? undefined : { y: portraitY, scale: portraitScale }}
         >
-          <div
-            ref={boxRef}
-            className="portrait-xray-box"
-            onPointerDown={handlePointerDown}
-            onPointerEnter={handlePointerMove}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-            onClick={handleBoxClick}
+          <motion.div
+            className="portrait-stage"
+            initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
           >
-            <img
-              src={PROFILE.photo.src}
-              alt={PROFILE.photo.alt}
-              width={PROFILE.photo.width}
-              height={PROFILE.photo.height}
-              fetchPriority="high"
-              className="portrait-base-img"
-            />
-
             <div
-              className={`portrait-doom-layer ${doomActive ? "is-hovered" : ""}`}
-              aria-hidden="true"
+              ref={boxRef}
+              className="portrait-xray-box"
+              onPointerDown={handlePointerDown}
+              onPointerEnter={handlePointerMove}
+              onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
+              onClick={handleBoxClick}
             >
               <img
-                src={PROFILE.photo.doomFullSrc}
-                alt=""
+                src={PROFILE.photo.src}
+                alt={PROFILE.photo.alt}
                 width={PROFILE.photo.width}
                 height={PROFILE.photo.height}
-                className="portrait-doom-img"
+                fetchPriority="high"
+                className="portrait-base-img"
+              />
+
+              <div
+                className={`portrait-doom-layer ${doomActive ? "is-hovered" : ""}`}
+                aria-hidden="true"
+              >
+                <img
+                  src={PROFILE.photo.doomFullSrc}
+                  alt=""
+                  width={PROFILE.photo.width}
+                  height={PROFILE.photo.height}
+                  className="portrait-doom-img"
+                />
+              </div>
+
+              <div
+                ref={ringRef}
+                className={`xray-ring ${doomActive ? "is-visible" : ""}`}
+                aria-hidden="true"
               />
             </div>
+          </motion.div>
 
-            <div
-              ref={ringRef}
-              className={`xray-ring ${doomActive ? "is-visible" : ""}`}
-              aria-hidden="true"
-            />
-          </div>
+          <motion.h1
+            className="opening-name"
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <KineticName text={PROFILE.name} />
+          </motion.h1>
         </motion.div>
 
-        <motion.div
-          className="hero-right"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        <motion.a
+          href="#profil"
+          className="scroll-cue-btn"
+          style={prefersReduced ? undefined : { opacity: cueOpacity, y: cueY }}
+          aria-label="Gulir ke bawah untuk melihat profil lengkap"
         >
-          <p className="hero-bio">{PROFILE.summary}</p>
+          <span className="scroll-cue-mouse" aria-hidden="true">
+            <span className="scroll-cue-dot" />
+          </span>
+          <span>Scroll untuk menjelajah</span>
+        </motion.a>
+      </section>
 
-          <div className="hero-facts-mini" aria-label="Ringkasan pencapaian terverifikasi">
+      <section id="profil" className="section-block intro-reveal-section">
+        <div className="container intro-reveal-grid">
+          <ScrollReveal variant="up">
+            <div className="hero-left">
+              <motion.p
+                className="hero-greeting"
+                whileHover={{ x: 6, scale: 1.03 }}
+                transition={{ type: "spring", stiffness: 320, damping: 20 }}
+              >
+                Hi, I&apos;m
+              </motion.p>
+
+              <ScrollReveal variant="mask" delay={0.05}>
+                <h2 className="intro-role-display">
+                  <ScrambleHoverText text={`${PROFILE.role} / ${PROFILE.location}`} />
+                </h2>
+              </ScrollReveal>
+
+              <p className="hero-bio">{PROFILE.summary}</p>
+
+              <div className="hero-cta-row">
+                <MagneticWrap>
+                  <a className="btn btn-primary" href="#lab-3d">
+                    <Cube3DIcon />
+                    <span>Jelajahi Lab 3D &amp; Proyek</span>
+                  </a>
+                </MagneticWrap>
+                <MagneticWrap>
+                  <a
+                    className="btn btn-secondary"
+                    href={PROFILE.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon />
+                    <span>Hubungi via WhatsApp</span>
+                  </a>
+                </MagneticWrap>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <StaggerGroup
+            className="hero-facts-mini"
+            delay={0.08}
+            ariaLabel="Ringkasan pencapaian terverifikasi"
+          >
             {PROFILE.facts.map((fact, idx) => (
-              <motion.div
-                key={fact.label}
-                className="fact-card-hover"
-                whileHover={{ y: -4, scale: 1.02 }}
+              <StaggerItem key={fact.label}>
+                <motion.div
+                  className="fact-card-hover"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                >
+                  <span className="fact-icon-badge" aria-hidden="true">
+                    {FACT_ICONS[idx % FACT_ICONS.length]}
+                  </span>
+                  <div>
+                    <div className="fact-value">{fact.value}</div>
+                    <div className="fact-label">{fact.label}</div>
+                  </div>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+
+        <StaggerGroup
+          className="container hero-stack-dock"
+          delay={0.12}
+          ariaLabel="Software otomasi dan kontrol utama"
+        >
+          {HERO_SOFTWARE_DOCK.map((sw) => (
+            <StaggerItem key={sw.name}>
+              <motion.a
+                href="#keahlian"
+                className="stack-dock-pill"
+                whileHover={{ y: -4, scale: 1.03 }}
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
               >
-                <span className="fact-icon-badge" aria-hidden="true">
-                  {FACT_ICONS[idx % FACT_ICONS.length]}
+                <span className="stack-dock-logo-box">
+                  <img src={sw.src} alt={sw.alt} width={34} height={22} className="stack-dock-logo" />
                 </span>
-                <div>
-                  <div className="fact-value">{fact.value}</div>
-                  <div className="fact-label">{fact.label}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.div
-        className="container hero-stack-dock"
-        aria-label="Software otomasi dan kontrol utama"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {HERO_SOFTWARE_DOCK.map((sw) => (
-          <motion.a
-            key={sw.name}
-            href="#keahlian"
-            className="stack-dock-pill"
-            whileHover={{ y: -4, scale: 1.03 }}
-            transition={{ type: "spring", stiffness: 320, damping: 22 }}
-          >
-            <span className="stack-dock-logo-box">
-              <img src={sw.src} alt={sw.alt} width={34} height={22} className="stack-dock-logo" />
-            </span>
-            <span>{sw.name}</span>
-          </motion.a>
-        ))}
-      </motion.div>
-    </section>
+                <span>{sw.name}</span>
+              </motion.a>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </section>
+    </>
   );
 }

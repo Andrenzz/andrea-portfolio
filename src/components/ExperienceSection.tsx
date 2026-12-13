@@ -23,7 +23,7 @@ import {
 import { PhysicsLanyardCard } from "./PhysicsLanyardCard";
 import { SpotlightCard } from "./SpotlightCard";
 import { ScrambleHoverText } from "./KineticHoverText";
-import { ScrollReveal } from "./ScrollReveal";
+import { ScrollReveal, StaggerGroup, StaggerItem } from "./ScrollReveal";
 
 interface ActivePhoto {
   src: string;
@@ -90,23 +90,19 @@ export function ExperienceSection() {
   return (
     <section id="tentang" className="section-block is-surface">
       <div className="container">
-        <motion.div
-          className="section-head is-split"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <ScrollReveal variant="up" className="section-head is-split">
           <div>
             <div className="section-kicker">
               <ScrambleHoverText text="03 // PENDIDIKAN, PENGALAMAN & KEAHLIAN" />
             </div>
-            <h2 className="section-title hover-title-sweep">Rekam Jejak &amp; Kompetensi</h2>
+            <ScrollReveal variant="mask" delay={0.06}>
+              <h2 className="section-title hover-title-sweep">Rekam Jejak &amp; Kompetensi</h2>
+            </ScrollReveal>
           </div>
           <p className="section-desc">
             Latar pendidikan Teknik Elektronika Industri, kartu ID interaktif, pengalaman PKL manufaktur dan mentoring PLC, serta daftar software dengan ikon resmi.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         <div className="edu-exp-split">
           <ScrollReveal variant="left">
@@ -283,56 +279,60 @@ export function ExperienceSection() {
               <PlcCpuIcon />
               <span>Software Skills</span>
             </h3>
-            <div className="software-card-grid">
+            <StaggerGroup className="software-card-grid" delay={0.05}>
               {SOFTWARE_SKILLS.map((sw) => {
                 const brand = getSoftwareLogo(sw.name);
                 return (
-                  <SpotlightCard key={sw.name} className="software-card-item">
-                    <div className="software-brand-pill">
-                      <img
-                        src={brand.src}
-                        alt={`Logo ${brand.label}`}
-                        width={42}
-                        height={24}
-                        loading="lazy"
-                        className="software-brand-logo"
-                      />
-                    </div>
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div className="software-name-row">
-                        <span className="software-name">{sw.name}</span>
-                        <span className="software-subicon">{brand.subIcon}</span>
+                  <StaggerItem key={sw.name}>
+                    <SpotlightCard className="software-card-item">
+                      <div className="software-brand-pill">
+                        <img
+                          src={brand.src}
+                          alt={`Logo ${brand.label}`}
+                          width={42}
+                          height={24}
+                          loading="lazy"
+                          className="software-brand-logo"
+                        />
                       </div>
-                      <p className="software-scope-text">{sw.scope}</p>
-                    </div>
-                  </SpotlightCard>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div className="software-name-row">
+                          <span className="software-name">{sw.name}</span>
+                          <span className="software-subicon">{brand.subIcon}</span>
+                        </div>
+                        <p className="software-scope-text">{sw.scope}</p>
+                      </div>
+                    </SpotlightCard>
+                  </StaggerItem>
                 );
               })}
 
-              <SpotlightCard className="software-card-item">
-                <div className="software-brand-pill">
-                  <img
-                    src="/assets/icons/schneider.svg"
-                    alt="Logo Schneider Electric"
-                    width={42}
-                    height={24}
-                    loading="lazy"
-                    className="software-brand-logo"
-                  />
-                </div>
-                <div style={{ minWidth: 0, flex: 1 }}>
-                  <div className="software-name-row">
-                    <span className="software-name">Machine Expert Basic (M221)</span>
-                    <span className="software-subicon">
-                      <SignalWaveIcon />
-                    </span>
+              <StaggerItem>
+                <SpotlightCard className="software-card-item">
+                  <div className="software-brand-pill">
+                    <img
+                      src="/assets/icons/schneider.svg"
+                      alt="Logo Schneider Electric"
+                      width={42}
+                      height={24}
+                      loading="lazy"
+                      className="software-brand-logo"
+                    />
                   </div>
-                  <p className="software-scope-text">
-                    Workshop PLC Schneider M221: Analog 4-20 mA, Modbus RTU &amp; TCP/IP HMI
-                  </p>
-                </div>
-              </SpotlightCard>
-            </div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div className="software-name-row">
+                      <span className="software-name">Machine Expert Basic (M221)</span>
+                      <span className="software-subicon">
+                        <SignalWaveIcon />
+                      </span>
+                    </div>
+                    <p className="software-scope-text">
+                      Workshop PLC Schneider M221: Analog 4-20 mA, Modbus RTU &amp; TCP/IP HMI
+                    </p>
+                  </div>
+                </SpotlightCard>
+              </StaggerItem>
+            </StaggerGroup>
 
             <div style={{ marginTop: "1.35rem" }}>
               <h4 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Soft Skills &amp; Bahasa</h4>

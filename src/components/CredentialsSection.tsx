@@ -57,33 +57,29 @@ export function CredentialsSection() {
   return (
     <section id="arsip" className="section-block">
       <div className="container">
-        <motion.div
-          className="section-head is-split"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <ScrollReveal variant="up" className="section-head is-split">
           <div>
             <div className="section-kicker">
               <ScrambleHoverText text="04 // ARSIP PORTOFOLIO, WORKSHOP & PRESTASI" />
             </div>
-            <h2 className="section-title hover-title-sweep">Folder &amp; Sertifikat Resmi</h2>
+            <ScrollReveal variant="mask" delay={0.06}>
+              <h2 className="section-title hover-title-sweep">Folder &amp; Sertifikat Resmi</h2>
+            </ScrollReveal>
           </div>
           <p className="section-desc">
             Arahkan kursor atau klik folder 3D di bawah untuk membuka kategori proyek PLC, sertifikat workshop 2026, atau penghargaan lomba 2025.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         <div className="folder-grid">
           <motion.button
             type="button"
             className="folder-card"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
+            initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.1 }}
             whileHover={{ y: -6 }}
-            transition={{ duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => {
               document.getElementById("proyek")?.scrollIntoView({ behavior: "smooth" });
             }}
@@ -109,11 +105,11 @@ export function CredentialsSection() {
           <motion.button
             type="button"
             className="folder-card"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
+            initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.1 }}
             whileHover={{ y: -6 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => handleSelectFilter("workshop")}
           >
             <div className="folder-back">
@@ -137,11 +133,11 @@ export function CredentialsSection() {
           <motion.button
             type="button"
             className="folder-card"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
+            initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.1 }}
             whileHover={{ y: -6 }}
-            transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.54, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => handleSelectFilter("lomba")}
           >
             <div className="folder-back">

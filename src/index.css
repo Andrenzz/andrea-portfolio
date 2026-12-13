@@ -666,19 +666,37 @@ button:disabled,
   z-index: 4;
 }
 
+@property --doom-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .portrait-doom-layer {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  --doom-r: 0px;
   opacity: 0;
-  clip-path: circle(0% at var(--mx, 50%) var(--my, 50%));
-  transition: clip-path 0.62s var(--ease-fluid), opacity 0.35s var(--ease-fluid);
+  transition: --doom-r 0.4s var(--ease-fluid), opacity 0.32s var(--ease-fluid);
+  -webkit-mask-image: radial-gradient(
+    circle var(--doom-r, 150px) at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 1) 36%,
+    rgba(0, 0, 0, 0.55) 68%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--doom-r, 150px) at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 1) 36%,
+    rgba(0, 0, 0, 0.55) 68%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 .portrait-doom-layer.is-hovered {
+  --doom-r: 150px;
   opacity: 1;
-  clip-path: circle(145% at var(--mx, 50%) var(--my, 50%));
 }
 
 .xray-ring {
@@ -686,8 +704,8 @@ button:disabled,
   z-index: 3;
   left: 50%;
   top: 50%;
-  width: 220px;
-  height: 220px;
+  width: 170px;
+  height: 170px;
   transform: translate(-50%, -50%) scale(0.9);
   border-radius: 50%;
   border: 1.5px solid var(--accent-text);
@@ -697,7 +715,7 @@ button:disabled,
 }
 
 .xray-ring.is-visible {
-  opacity: 0.72;
+  opacity: 0.55;
   transform: translate(-50%, -50%) scale(1);
 }
 

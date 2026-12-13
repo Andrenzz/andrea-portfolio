@@ -91,6 +91,9 @@ export function HeroSection() {
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") {
       isTouchInteractionRef.current = true;
+      if (touchActive) {
+        updateCoordinates(e.clientX, e.clientY, false);
+      }
       return;
     }
     isTouchInteractionRef.current = false;

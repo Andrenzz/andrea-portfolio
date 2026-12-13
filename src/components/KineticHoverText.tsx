@@ -8,8 +8,13 @@ interface KineticNameProps {
 
 export function KineticName({ text, className }: KineticNameProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const words = text.split(" ");
-  let runningIdx = 0;
+  const rawWords = text.split(" ");
+  const wordGroups = rawWords.reduce<Array<{ word: string; start: number }>>((acc, word) => {
+    const prev = acc[acc.length - 1];
+    const start = prev ? prev.start + prev.word.length + 1 : 0;
+    acc.push({ word, start });
+    return acc;
+  }, []);
 
   return (
     <span
@@ -17,38 +22,34 @@ export function KineticName({ text, className }: KineticNameProps) {
       onMouseLeave={() => setHoveredIdx(null)}
       style={{ display: "inline-flex", flexWrap: "wrap", columnGap: "0.28em" }}
     >
-      {words.map((word) => {
-        const wordStart = runningIdx;
-        runningIdx += word.length + 1;
-        return (
-          <span key={`${word}-${wordStart}`} style={{ display: "inline-flex", whiteSpace: "nowrap" }}>
-            {word.split("").map((char, localIdx) => {
-              const idx = wordStart + localIdx;
-              const dist = hoveredIdx === null ? 99 : Math.abs(hoveredIdx - idx);
-              const lift = dist === 0 ? -10 : dist === 1 ? -5 : dist === 2 ? -2 : 0;
-              const scale = dist === 0 ? 1.14 : dist === 1 ? 1.05 : 1;
-              const rotate = dist === 0 ? -4 : dist === 1 ? (idx < (hoveredIdx ?? 0) ? -2 : 2) : 0;
+      {wordGroups.map(({ word, start: wordStart }) => (
+        <span key={`${word}-${wordStart}`} style={{ display: "inline-flex", whiteSpace: "nowrap" }}>
+          {word.split("").map((char, localIdx) => {
+            const idx = wordStart + localIdx;
+            const dist = hoveredIdx === null ? 99 : Math.abs(hoveredIdx - idx);
+            const lift = dist === 0 ? -10 : dist === 1 ? -5 : dist === 2 ? -2 : 0;
+            const scale = dist === 0 ? 1.14 : dist === 1 ? 1.05 : 1;
+            const rotate = dist === 0 ? -4 : dist === 1 ? (idx < (hoveredIdx ?? 0) ? -2 : 2) : 0;
 
-              return (
-                <motion.span
-                  key={idx}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  animate={{
-                    y: lift,
-                    scale,
-                    rotate,
-                    color: dist === 0 ? "var(--accent-text)" : "var(--text)",
-                  }}
-                  transition={{ type: "spring", stiffness: 460, damping: 22 }}
-                  style={{ display: "inline-block", cursor: "default" }}
-                >
-                  {char}
-                </motion.span>
-              );
-            })}
-          </span>
-        );
-      })}
+            return (
+              <motion.span
+                key={idx}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                animate={{
+                  y: lift,
+                  scale,
+                  rotate,
+                  color: dist === 0 ? "var(--accent-text)" : "var(--text)",
+                }}
+                transition={{ type: "spring", stiffness: 460, damping: 22 }}
+                style={{ display: "inline-block", cursor: "default" }}
+              >
+                {char}
+              </motion.span>
+            );
+          })}
+        </span>
+      ))}
     </span>
   );
 }

@@ -71,43 +71,109 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
     scene.add(ambient, dirLight, fillLight);
 
     const steelMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.36, metalness: 0.72 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.88 });
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e252c, roughness: 0.52, metalness: 0.3 });
     const beltMat = new THREE.MeshStandardMaterial({ color: 0x11161c, roughness: 0.85, metalness: 0.1 });
     const accentMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.5 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.25, metalness: 0.85 });
 
-    // Shared industrial conveyor bed
-    const bed = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.22, 1.35), steelMat);
+    // Precision industrial conveyor bed, legs, rails, end rollers, AC motor & HMI pedestal
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.22, 1.38), steelMat);
     bed.position.set(0, -0.82, 0);
     bed.receiveShadow = true;
-    const belt = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.12, 0.92), beltMat);
-    belt.position.set(0, -0.68, 0);
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.12, 0.92), beltMat);
+    belt.position.set(0, -0.65, 0);
     belt.receiveShadow = true;
-    scene.add(bed, belt);
+    const railF = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.14, 0.06), chromeMat);
+    railF.position.set(0, -0.58, 0.52);
+    const railB = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.14, 0.06), chromeMat);
+    railB.position.set(0, -0.58, -0.52);
+
+    const rGeo = new THREE.CylinderGeometry(0.11, 0.11, 1.0, 16);
+    rGeo.rotateX(Math.PI / 2);
+    const endRollerL = new THREE.Mesh(rGeo, chromeMat);
+    endRollerL.position.set(-3.16, -0.65, 0);
+    const endRollerR = new THREE.Mesh(rGeo, chromeMat);
+    endRollerR.position.set(3.16, -0.65, 0);
+    const acMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.42, 14), darkMat);
+    acMotor.rotation.x = Math.PI / 2;
+    acMotor.position.set(2.55, -0.82, -0.88);
+    scene.add(bed, belt, railF, railB, endRollerL, endRollerR, acMotor);
+
+    for (const [lx, lz] of [
+      [-2.6, -0.52],
+      [2.6, -0.52],
+      [-2.6, 0.52],
+      [2.6, 0.52],
+    ]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.52, 0.14), darkMat);
+      leg.position.set(lx, -1.19, lz);
+      scene.add(leg);
+    }
+
+    // Compact HMI operator pedestal at back-left (clear of belt & moving workpieces)
+    const hmiPost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 1.12, 12), darkMat);
+    hmiPost.position.set(-2.55, -0.25, -0.92);
+    const hmiCase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.52, 0.08), darkMat);
+    hmiCase.position.set(-2.55, 0.4, -0.86);
+    hmiCase.rotation.x = -0.25;
+    const hmiScreen = new THREE.Mesh(
+      new THREE.BoxGeometry(0.64, 0.4, 0.02),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.65 }),
+    );
+    hmiScreen.position.set(-2.55, 0.4, -0.815);
+    hmiScreen.rotation.x = -0.25;
+    scene.add(hmiPost, hmiCase, hmiScreen);
 
     const stationFrame = new THREE.Group();
     scene.add(stationFrame);
 
-    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.85, 0.16), steelMat);
-    postL.position.set(-0.2, 0.15, -0.58);
-    const postR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.85, 0.16), steelMat);
-    postR.position.set(0.6, 0.15, -0.58);
-    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.16, 0.85), steelMat);
-    topBeam.position.set(0.2, 1.05, -0.2);
+    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.78, 0.16), steelMat);
+    postL.position.set(-0.2, 0.18, -0.62);
+    const postR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.78, 0.16), steelMat);
+    postR.position.set(0.6, 0.18, -0.62);
+    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.16, 0.9), steelMat);
+    topBeam.position.set(0.2, 1.15, -0.2);
     stationFrame.add(postL, postR, topBeam);
 
-    // Project-specific mechanical assemblies
+    // Project-specific mechanical assemblies (strictly zero interpenetration)
     let updateTwin: (t: number) => string;
     cycleTimeRef.current = 0;
 
     if (projectId === "pengecatan") {
-      // Sensor gate (length) + Load cell pad (weight) + Spray nozzle gantry
-      const sensorGate = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.85, 1.05), darkMat);
-      sensorGate.position.set(-1.35, -0.22, 0);
-      const weighPad = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 0.88), accentMat);
-      weighPad.position.set(-0.65, -0.6, 0);
+      // Open Arch Optical Sensor Portal (outside rails z = +-0.58) + Weighing Scale + Guillotine Cutter + HVLP Spray Gun
+      const sensorArch = new THREE.Group();
+      const sPostL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.04, 0.12), darkMat);
+      sPostL.position.set(0, -0.19, -0.58);
+      const sPostR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.04, 0.12), darkMat);
+      sPostR.position.set(0, -0.19, 0.58);
+      const sBridge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 1.3), darkMat);
+      sBridge.position.set(0, 0.39, 0);
+      const sLens = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 0.06, 10),
+        new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 1.2 }),
+      );
+      sLens.position.set(0, 0.31, 0);
+      sensorArch.add(sPostL, sPostR, sBridge, sLens);
+      sensorArch.position.set(-1.55, 0, 0);
 
+      // Flush stainless weigh pad on belt top (-0.59 -> pad center -0.583, top -0.576)
+      const weighPad = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.014, 0.86), chromeMat);
+      weighPad.position.set(-0.65, -0.583, 0);
+
+      // Guillotine Cutter Assembly above -0.155 slab top
+      const cutterFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.9), steelMat);
+      cutterFrame.position.set(-0.4, 0.65, 0);
+      const cutterBlade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.72), chromeMat);
+      cutterBlade.position.set(-0.4, 0.36, 0);
+
+      // HVLP Spray Head with top pressurized cup + nozzle + cone strictly stopping at -0.155
       const sprayHead = new THREE.Group();
-      const nozzleHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.42, 14), darkMat);
+      const nozzleHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.34, 14), darkMat);
+      const paintCup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.24, 14), accentMat);
+      paintCup.position.set(-0.14, 0.14, 0);
+      const brassTip = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.025, 0.12, 12), brassMat);
+      brassTip.position.set(0, -0.22, 0);
       const sprayConeMat = new THREE.MeshStandardMaterial({
         color: 0x38bdf8,
         emissive: 0x0284c7,
@@ -115,48 +181,53 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
         transparent: true,
         opacity: 0.42,
       });
-      const sprayCone = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.68, 16), sprayConeMat);
-      sprayCone.position.set(0, -0.45, 0);
-      sprayHead.add(nozzleHousing, sprayCone);
-      sprayHead.position.set(0.25, 0.65, 0);
+      const sprayCone = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.56, 16), sprayConeMat);
+      sprayCone.position.set(0, -0.54, 0);
+      sprayHead.add(nozzleHousing, paintCup, brassTip, sprayCone);
+      sprayHead.position.set(0.25, 0.78, 0);
 
+      // Workpiece height 0.42 -> center -0.365 (bottom -0.575 cleanly clears weighPad -0.576, top -0.155)
       const workPartMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.45 });
       const workPart = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.42, 0.48), workPartMat);
-      workPart.position.set(-2.3, -0.41, 0);
+      workPart.position.set(-2.3, -0.365, 0);
       workPart.castShadow = true;
 
-      scene.add(sensorGate, weighPad, sprayHead, workPart);
+      scene.add(sensorArch, weighPad, cutterFrame, cutterBlade, sprayHead, workPart);
 
       updateTwin = (t: number) => {
         const phase = t % 6.0;
         if (phase < 1.8) {
           workPart.position.x = -2.3 + (phase / 1.8) * 1.65;
           workPartMat.color.setHex(0x94a3b8);
+          cutterBlade.position.y = 0.36;
           sprayCone.visible = false;
-          sprayHead.position.y = 0.65;
+          sprayHead.position.y = 0.78;
           return "DETEKSI PANJANG & BERAT";
         }
         if (phase < 2.6) {
-          workPart.position.x = -0.65 + ((phase - 1.8) / 0.8) * 0.9;
+          const p = (phase - 1.8) / 0.8;
+          workPart.position.x = -0.65 + p * 0.9;
+          cutterBlade.position.y = 0.36 - Math.sin(p * Math.PI) * 0.28; // bottom = 0.08 - 0.21 = -0.13 (+0.025 above slab -0.155)
           sprayCone.visible = false;
-          return "POSISI STASIUN CAT";
+          return "PEMOTONGAN & POSISI STASIUN";
         }
         if (phase < 4.3) {
           workPart.position.x = 0.25;
+          cutterBlade.position.y = 0.36;
           const sprayProgress = (phase - 2.6) / 1.7;
-          sprayHead.position.y = 0.42 - Math.sin(sprayProgress * Math.PI) * 0.14;
+          sprayHead.position.y = 0.72 - Math.sin(sprayProgress * Math.PI) * 0.05; // cone bottom >= -0.15
           sprayCone.visible = true;
           workPartMat.color.lerpColors(new THREE.Color(0x94a3b8), new THREE.Color(0xf59e0b), sprayProgress);
           return "PENYEMPROTAN OTOMATIS";
         }
         workPart.position.x = 0.25 + ((phase - 4.3) / 1.7) * 2.15;
         sprayCone.visible = false;
-        sprayHead.position.y = 0.65;
+        sprayHead.position.y = 0.78;
         workPartMat.color.setHex(0xf59e0b);
         return "KONVEYOR KELUAR SELESAI";
       };
     } else if (projectId === "pengisi-botol") {
-      // Translucent bottle + rising liquid column + descending filler nozzle
+      // Multi-part translucent PET bottle (bottom -0.59, mouth +0.33) + clamps clearing glass + nozzle strictly > +0.33
       const bottleShellMat = new THREE.MeshStandardMaterial({
         color: 0xe2e8f0,
         roughness: 0.18,
@@ -173,67 +244,96 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
 
       const bottleGroup = new THREE.Group();
       const bottleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.68, 20), bottleShellMat);
-      const bottleNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.18, 16), bottleShellMat);
-      bottleNeck.position.y = 0.42;
-      const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.56, 18), liquidMat);
+      const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.24, 0.14, 18), bottleShellMat);
+      shoulder.position.y = 0.41;
+      const bottleNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 16), bottleShellMat);
+      bottleNeck.position.y = 0.53;
+      const neckRing = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.028, 16), bottleShellMat);
+      neckRing.position.y = 0.505;
+      const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.56, 18), liquidMat);
       liquid.position.y = -0.04;
-      bottleGroup.add(bottleBody, bottleNeck, liquid);
-      bottleGroup.position.set(-2.3, -0.28, 0);
+      bottleGroup.add(bottleBody, shoulder, bottleNeck, neckRing, liquid);
+      bottleGroup.position.set(-2.3, -0.25, 0);
 
       const nozzleHead = new THREE.Group();
-      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.62, 12), steelMat);
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.18, 16), accentMat);
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.028, 0.44, 12), chromeMat);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.16, 16), accentMat);
       collar.position.y = 0.2;
-      nozzleHead.add(pipe, collar);
-      nozzleHead.position.set(0.2, 0.72, 0);
+      const fitting = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 12), brassMat);
+      fitting.position.y = 0.32;
+      nozzleHead.add(pipe, collar, fitting);
+      nozzleHead.position.set(0.2, 0.9, 0);
 
-      const clampL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.26, 0.22), accentMat);
-      clampL.position.set(0.2, -0.34, -0.45);
-      const clampR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.26, 0.22), accentMat);
-      clampR.position.set(0.2, -0.34, 0.45);
+      const guideRodL = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.56, 10), chromeMat);
+      guideRodL.position.set(0.02, 0.78, 0);
+      const guideRodR = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.56, 10), chromeMat);
+      guideRodR.position.set(0.38, 0.78, 0);
 
-      scene.add(bottleGroup, nozzleHead, clampL, clampR);
+      const liquidStream = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.018, 0.018, 0.52, 10),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.9 }),
+      );
+      liquidStream.position.set(0.2, 0.1, 0);
+      liquidStream.visible = false;
+
+      // Clamps stop at z = +-0.37 (inner face 0.26 > bottle radius 0.24, zero clipping)
+      const clampL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, 0.22), accentMat);
+      clampL.position.set(0.2, -0.34, -0.54);
+      const clampR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, 0.22), accentMat);
+      clampR.position.set(0.2, -0.34, 0.54);
+
+      scene.add(bottleGroup, nozzleHead, guideRodL, guideRodR, liquidStream, clampL, clampR);
 
       updateTwin = (t: number) => {
         const phase = t % 6.2;
         if (phase < 1.8) {
           bottleGroup.position.x = -2.3 + (phase / 1.8) * 2.5;
           liquid.scale.y = 0.05;
-          liquid.position.y = -0.3;
-          nozzleHead.position.y = 0.72;
-          clampL.position.z = -0.45;
-          clampR.position.z = 0.45;
+          liquid.position.y = -0.32 + (0.05 * 0.56) / 2;
+          nozzleHead.position.y = 0.9;
+          liquidStream.visible = false;
+          clampL.position.z = -0.54;
+          clampR.position.z = 0.54;
           return "BOTOL MASUK KONVEYOR";
         }
         if (phase < 2.5) {
           bottleGroup.position.x = 0.2;
           const p = (phase - 1.8) / 0.7;
-          clampL.position.z = -0.45 + p * 0.16;
-          clampR.position.z = 0.45 - p * 0.16;
-          nozzleHead.position.y = 0.72 - p * 0.32;
+          clampL.position.z = -0.54 + p * 0.17;
+          clampR.position.z = 0.54 - p * 0.17;
+          nozzleHead.position.y = 0.9 - p * 0.32; // bottom tip drops 0.68 -> 0.36 (+0.03 above mouth +0.33)
+          liquidStream.visible = false;
           return "PENJEPIT & NOZZLE TURUN";
         }
         if (phase < 4.5) {
           bottleGroup.position.x = 0.2;
-          clampL.position.z = -0.29;
-          clampR.position.z = 0.29;
-          nozzleHead.position.y = 0.4;
+          clampL.position.z = -0.37;
+          clampR.position.z = 0.37;
+          nozzleHead.position.y = 0.58;
           const fill = (phase - 2.5) / 2.0;
-          liquid.scale.y = Math.max(0.05, fill);
-          liquid.position.y = -0.32 + fill * 0.28;
+          const sy = Math.max(0.05, fill);
+          liquid.scale.y = sy;
+          liquid.position.y = -0.32 + (sy * 0.56) / 2;
+          const liqWorldTop = -0.25 + liquid.position.y + (sy * 0.56) / 2;
+          const nozzleTip = 0.36;
+          const streamH = Math.max(0.04, nozzleTip - liqWorldTop);
+          liquidStream.scale.y = streamH / 0.52;
+          liquidStream.position.y = liqWorldTop + streamH / 2;
+          liquidStream.visible = true;
           return "PENGISIAN CAIRAN OTOMATIS";
         }
         const exitP = (phase - 4.5) / 1.7;
-        clampL.position.z = -0.29 - Math.min(1, exitP * 2) * 0.16;
-        clampR.position.z = 0.29 + Math.min(1, exitP * 2) * 0.16;
-        nozzleHead.position.y = 0.4 + Math.min(1, exitP * 2) * 0.32;
+        liquidStream.visible = false;
+        clampL.position.z = -0.37 - Math.min(1, exitP * 2) * 0.17;
+        clampR.position.z = 0.37 + Math.min(1, exitP * 2) * 0.17;
+        nozzleHead.position.y = 0.58 + Math.min(1, exitP * 2) * 0.32;
         liquid.scale.y = 1;
         liquid.position.y = -0.04;
         bottleGroup.position.x = 0.2 + exitP * 2.25;
         return "LEPAS PENJEPIT & KELUAR";
       };
     } else {
-      // Penutup Botol Otomatis: filled bottle + descending capper chuck + rotating cap
+      // Penutup Botol Otomatis: Multi-part filled bottle + side-retracting stopper + rotary capper kissing cap (+0.01)
       const bottleShellMat = new THREE.MeshStandardMaterial({
         color: 0xe2e8f0,
         roughness: 0.2,
@@ -245,53 +345,65 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
 
       const bottleGroup = new THREE.Group();
       const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.68, 20), bottleShellMat);
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.18, 16), bottleShellMat);
-      neck.position.y = 0.42;
-      const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.54, 18), liquidMat);
+      const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.24, 0.14, 18), bottleShellMat);
+      shoulder.position.y = 0.41;
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 16), bottleShellMat);
+      neck.position.y = 0.53;
+      const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.54, 18), liquidMat);
       liquid.position.y = -0.05;
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.11, 16), capMat);
-      cap.position.y = 0.54;
-      bottleGroup.add(body, neck, liquid, cap);
-      bottleGroup.position.set(-2.3, -0.28, 0);
+      // Seated cap (h=0.09) at local y=0.625 -> world [0.33, 0.42] (top +0.42)
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.09, 16), capMat);
+      cap.position.y = 0.625;
+      bottleGroup.add(body, shoulder, neck, liquid, cap);
+      bottleGroup.position.set(-2.3, -0.25, 0);
+
+      // Sideways-retracting pneumatic stopper strictly ahead of bottle (x=0.56 > 0.2+0.24=0.44)
+      const stopper = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.52), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 }));
+      stopper.position.set(0.56, -0.28, -0.66);
 
       const capperHead = new THREE.Group();
-      const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 14), steelMat);
+      const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 14), chromeMat);
       const chuck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.15, 0.18, 16), darkMat);
-      chuck.position.y = -0.24;
+      chuck.position.y = -0.24; // chuck bottom = local -0.33
       capperHead.add(spindle, chuck);
-      capperHead.position.set(0.2, 0.72, 0);
+      capperHead.position.set(0.2, 1.02, 0);
 
-      scene.add(bottleGroup, capperHead);
+      scene.add(bottleGroup, stopper, capperHead);
 
       updateTwin = (t: number) => {
         const phase = t % 6.0;
         if (phase < 1.8) {
           bottleGroup.position.x = -2.3 + (phase / 1.8) * 2.5;
+          stopper.position.z = phase > 1.2 ? -0.66 + ((phase - 1.2) / 0.6) * 0.66 : -0.66;
           cap.visible = false;
-          capperHead.position.y = 0.72;
+          capperHead.position.y = 1.02;
           return "BOTOL TERISI MENUJU STASIUN";
         }
         if (phase < 2.7) {
           bottleGroup.position.x = 0.2;
+          stopper.position.z = 0;
           const p = (phase - 1.8) / 0.9;
           cap.visible = true;
-          cap.position.y = 0.72 - p * 0.18;
-          capperHead.position.y = 0.72 - p * 0.34;
+          cap.position.y = 0.86 - p * 0.235;
+          capperHead.position.y = 1.02 - p * 0.26; // down to 0.76 (chuck bottom = +0.43, +0.01 above cap top +0.42!)
           return "PENEMPATAN TUTUP BOTOL";
         }
         if (phase < 4.2) {
           bottleGroup.position.x = 0.2;
+          stopper.position.z = 0;
           cap.visible = true;
-          cap.position.y = 0.54;
-          capperHead.position.y = 0.38;
+          cap.position.y = 0.625;
+          const pressWave = Math.abs(Math.sin(((phase - 2.7) / 1.5) * Math.PI * 2)) * 0.07;
+          capperHead.position.y = 0.76 + pressWave; // oscillates strictly upward 0.76..0.83
           capperHead.rotation.y += 0.25;
           return "PENGUNCIAN TUTUP BERPUTAR";
         }
         const exitP = (phase - 4.2) / 1.8;
         cap.visible = true;
-        cap.position.y = 0.54;
-        capperHead.position.y = 0.38 + Math.min(1, exitP * 2) * 0.34;
-        bottleGroup.position.x = 0.2 + exitP * 2.25;
+        cap.position.y = 0.625;
+        stopper.position.z = -Math.min(1, exitP * 3) * 0.66;
+        capperHead.position.y = 0.76 + Math.min(1, exitP * 2) * 0.26;
+        bottleGroup.position.x = 0.2 + Math.max(0, (exitP - 0.2) / 0.8) * 2.25;
         return "BOTOL TERTUTUP KELUAR";
       };
     }

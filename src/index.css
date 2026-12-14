@@ -847,39 +847,6 @@ button:disabled,
   justify-content: center;
 }
 
-.portrait-hud-halo {
-  position: absolute;
-  width: min(360px, 86vw);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--accent-text) 28%, transparent);
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent) 13%, transparent) 0%,
-    transparent 68%
-  );
-  pointer-events: none;
-  z-index: 0;
-  animation: hud-spin 28s linear infinite;
-}
-
-.portrait-hud-halo::before {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--accent-text) 14%, transparent);
-}
-
-@keyframes hud-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .portrait-xray-box {
   position: relative;
   z-index: 2;
@@ -2782,7 +2749,6 @@ button:disabled,
     min-height: auto !important;
   }
   .ambient-orb,
-  .portrait-hud-halo,
   .status-pulse-dot,
   .illus-flow-stream,
   .illus-stamp-head,

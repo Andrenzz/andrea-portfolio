@@ -297,8 +297,6 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="portrait-hud-halo" aria-hidden="true" />
-
             <div
               ref={boxRef}
               className="portrait-xray-box"

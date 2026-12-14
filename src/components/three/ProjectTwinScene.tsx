@@ -111,9 +111,11 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
       scene.add(leg);
     }
 
-    // Compact HMI operator pedestal at back-left (clear of belt & moving workpieces)
-    const hmiPost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 1.12, 12), darkMat);
-    hmiPost.position.set(-2.55, -0.25, -0.92);
+    // Compact HMI operator pedestal at back-left (grounded solidly to floor y=-1.45)
+    const hmiPost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 1.66, 12), darkMat);
+    hmiPost.position.set(-2.55, -0.62, -0.92);
+    const hmiFoot = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.06, 0.36), darkMat);
+    hmiFoot.position.set(-2.55, -1.42, -0.92);
     const hmiCase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.52, 0.08), darkMat);
     hmiCase.position.set(-2.55, 0.4, -0.86);
     hmiCase.rotation.x = -0.25;
@@ -123,7 +125,7 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
     );
     hmiScreen.position.set(-2.55, 0.4, -0.815);
     hmiScreen.rotation.x = -0.25;
-    scene.add(hmiPost, hmiCase, hmiScreen);
+    scene.add(hmiPost, hmiFoot, hmiCase, hmiScreen);
 
     const stationFrame = new THREE.Group();
     scene.add(stationFrame);
@@ -161,13 +163,15 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
       const weighPad = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.014, 0.86), chromeMat);
       weighPad.position.set(-0.65, -0.583, 0);
 
-      // Guillotine Cutter Assembly above -0.155 slab top
+      // Guillotine Cutter Assembly above -0.155 slab top + vertical mount to topBeam (bottom 1.07)
       const cutterFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.9), steelMat);
       cutterFrame.position.set(-0.4, 0.65, 0);
+      const cutterMount = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.36, 0.14), steelMat);
+      cutterMount.position.set(-0.4, 0.89, 0);
       const cutterBlade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.72), chromeMat);
       cutterBlade.position.set(-0.4, 0.36, 0);
 
-      // HVLP Spray Head with top pressurized cup + nozzle + cone strictly stopping at -0.155
+      // HVLP Spray Head with top pressurized cup + mounting rod + nozzle + cone strictly stopping at -0.155
       const sprayHead = new THREE.Group();
       const nozzleHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.34, 14), darkMat);
       const paintCup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.24, 14), accentMat);
@@ -185,6 +189,8 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
       sprayCone.position.set(0, -0.54, 0);
       sprayHead.add(nozzleHousing, paintCup, brassTip, sprayCone);
       sprayHead.position.set(0.25, 0.78, 0);
+      const sprayMountRod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.24, 12), chromeMat);
+      sprayMountRod.position.set(0.25, 0.96, 0);
 
       // Workpiece height 0.42 -> center -0.365 (bottom -0.575 cleanly clears weighPad -0.576, top -0.155)
       const workPartMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.45 });
@@ -192,7 +198,7 @@ export function ProjectTwinScene({ projectId, theme }: ProjectTwinSceneProps) {
       workPart.position.set(-2.3, -0.365, 0);
       workPart.castShadow = true;
 
-      scene.add(sensorArch, weighPad, cutterFrame, cutterBlade, sprayHead, workPart);
+      scene.add(sensorArch, weighPad, cutterFrame, cutterMount, cutterBlade, sprayHead, sprayMountRod, workPart);
 
       updateTwin = (t: number) => {
         const phase = t % 6.0;
